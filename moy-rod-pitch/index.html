@@ -8,25 +8,26 @@
   <meta property="og:title" content="МОЙ РОД - Живая связь с семьёй и землёй" />
   <meta property="og:description" content="Партнёрская презентация проекта и план грантового запуска в России." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23143b33'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23d7b165' stroke-opacity='0.45' stroke-width='1.4'/%3E%3Cpath d='M32 48V24M32 48C27.5 48 23.5 49.8 20.5 52.2M32 48C36.5 48 40.5 49.8 43.5 52.2M32 36C26 35 21.5 31 19 25.5M32 36C38 35 42.5 31 45 25.5M32 27C28 24.5 25.5 21 24 17.5M32 27C36 24.5 38.5 21 40 17.5' stroke='%23f6efe2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M32 10.5C34.8 14 35.4 17.8 32 21.5C28.6 17.8 29.2 14 32 10.5Z' fill='%23d7b165'/%3E%3Ccircle cx='18.2' cy='24' r='2.9' fill='%23d7b165'/%3E%3Ccircle cx='45.8' cy='24' r='2.9' fill='%23d7b165'/%3E%3Ccircle cx='23.2' cy='16' r='2.7' fill='%23f6efe2'/%3E%3Ccircle cx='40.8' cy='16' r='2.7' fill='%23f6efe2'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23143b33'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23dfbe78' stroke-opacity='0.5' stroke-width='1.4'/%3E%3Cpath d='M32 48V24M32 48C27.5 48 23.5 49.8 20.5 52.2M32 48C36.5 48 40.5 49.8 43.5 52.2M32 36C26 35 21.5 31 19 25.5M32 36C38 35 42.5 31 45 25.5M32 27C28 24.5 25.5 21 24 17.5M32 27C36 24.5 38.5 21 40 17.5' stroke='%23f6efe2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M32 10.5C34.8 14 35.4 17.8 32 21.5C28.6 17.8 29.2 14 32 10.5Z' fill='%23dfbe78'/%3E%3Ccircle cx='18.2' cy='24' r='2.9' fill='%23dfbe78'/%3E%3Ccircle cx='45.8' cy='24' r='2.9' fill='%23dfbe78'/%3E%3Ccircle cx='23.2' cy='16' r='2.7' fill='%23f6efe2'/%3E%3Ccircle cx='40.8' cy='16' r='2.7' fill='%23f6efe2'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --linen: #f5efe4;
-      --linen-deep: #ebe1cf;
-      --paper: #fcf8f0;
-      --spruce: #143b33;
-      --spruce-dark: #0d2620;
-      --spruce-soft: #1d5146;
-      --spruce-tint: rgba(20, 59, 51, 0.09);
-      --cinnabar: #b93a2b;
-      --cinnabar-tint: rgba(185, 58, 43, 0.11);
+      --linen: #f4ede0;
+      --linen-deep: #e8decb;
+      --paper: #fcf8f1;
+      --spruce: #133931;
+      --spruce-dark: #0b221d;
+      --spruce-mid: #1b4e43;
+      --spruce-tint: rgba(19, 57, 49, 0.085);
+      --cinnabar: #b83929;
+      --cinnabar-tint: rgba(184, 57, 41, 0.10);
       --gold: #b88a35;
-      --gold-light: #dfbe78;
-      --gold-tint: rgba(184, 138, 53, 0.15);
-      --ink: #1d2321;
+      --gold-light: #e2c27d;
+      --gold-tint: rgba(184, 138, 53, 0.14);
+      --ink: #1b221f;
       --ink-muted: #4b5652;
-      --rule: rgba(29, 35, 33, 0.14);
-      --rule-strong: rgba(20, 59, 51, 0.28);
+      --rule: rgba(27, 34, 31, 0.13);
+      --rule-strong: rgba(19, 57, 49, 0.28);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
@@ -39,113 +40,128 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: var(--linen);
+      background: #0e2620;
       color: var(--ink);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
-      line-height: 1.46;
     }
 
-    html.all-mode-html, body.all-mode-html {
+    html.all-mode, body.all-mode {
       overflow: auto;
       height: auto;
+      background: var(--linen-deep);
     }
 
-    .deck-shell {
+    /* Внешний полноэкранный контейнер */
+    .viewport {
       position: relative;
-      display: flex;
-      flex-direction: column;
       width: 100vw;
       height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
-      background-color: var(--linen);
+      background:
+        radial-gradient(ellipse at 50% 50%, #19443a 0%, #0b201b 100%);
     }
 
-    /* Полутоновый русский геометрический узор */
-    .deck-shell::before {
+    /* Фиксированный журнальный холст 1920x1080 */
+    .stage-16x9 {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      flex-shrink: 0;
+      transform-origin: center center;
+      background: var(--linen);
+      overflow: hidden;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.48);
+    }
+
+    /* Полутоновый русский геометрический узор на светлых слайдах */
+    .pattern-bg::before {
       content: "";
-      position: fixed;
+      position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.068;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23143b33' stroke-width='1.2'%3E%3Cpath d='M48 8 L88 48 L48 88 L8 48 Z'/%3E%3Cpath d='M48 22 L74 48 L48 74 L22 48 Z'/%3E%3Cpath d='M48 0 L48 22 M48 74 L48 96 M0 48 L22 48 M74 48 L96 48'/%3E%3Cpath d='M48 36 L60 48 L48 60 L36 48 Z' fill='%23b93a2b' fill-opacity='0.36' stroke='%23b93a2b'/%3E%3Ccircle cx='48' cy='48' r='2.5' fill='%23b88a35' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 96px 96px;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%23133931' stroke-width='1.3'%3E%3Cpath d='M56 10 L102 56 L56 102 L10 56 Z'/%3E%3Cpath d='M56 26 L86 56 L56 86 L26 56 Z'/%3E%3Cpath d='M56 0 L56 26 M56 86 L56 112 M0 56 L26 56 M86 56 L112 56'/%3E%3Cpath d='M56 42 L70 56 L56 70 L42 56 Z' fill='%23b83929' fill-opacity='0.35' stroke='%23b83929'/%3E%3Ccircle cx='56' cy='56' r='3' fill='%23b88a35' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 112px 112px;
     }
 
-    /* Орнаментальный фриз */
+    /* Тонкий орнаментальный фриз */
     .frieze {
-      height: 12px;
+      height: 14px;
       width: 100%;
       flex-shrink: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='12' viewBox='0 0 64 12'%3E%3Cline x1='0' y1='1' x2='64' y2='1' stroke='%23b88a35' stroke-opacity='0.52' stroke-width='1'/%3E%3Cline x1='0' y1='11' x2='64' y2='11' stroke='%23b88a35' stroke-opacity='0.52' stroke-width='1'/%3E%3Cpath d='M0 6 L8 2 L16 6 L8 10 Z' fill='none' stroke='%23143b33' stroke-opacity='0.42' stroke-width='1'/%3E%3Ccircle cx='24' cy='6' r='1.8' fill='%23b93a2b' fill-opacity='0.58'/%3E%3Cpath d='M32 6 L40 2 L48 6 L40 10 Z' fill='%23b88a35' fill-opacity='0.34' stroke='%23143b33' stroke-opacity='0.42' stroke-width='1'/%3E%3Ccircle cx='56' cy='6' r='1.8' fill='%23b93a2b' fill-opacity='0.58'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'%3E%3Cline x1='0' y1='1' x2='72' y2='1' stroke='%23b88a35' stroke-opacity='0.52' stroke-width='1.2'/%3E%3Cline x1='0' y1='13' x2='72' y2='13' stroke='%23b88a35' stroke-opacity='0.52' stroke-width='1.2'/%3E%3Cpath d='M0 7 L9 2.5 L18 7 L9 11.5 Z' fill='none' stroke='%23133931' stroke-opacity='0.42' stroke-width='1.1'/%3E%3Ccircle cx='27' cy='7' r='2' fill='%23b83929' fill-opacity='0.58'/%3E%3Cpath d='M36 7 L45 2.5 L54 7 L45 11.5 Z' fill='%23b88a35' fill-opacity='0.34' stroke='%23133931' stroke-opacity='0.42' stroke-width='1.1'/%3E%3Ccircle cx='63' cy='7' r='2' fill='%23b83929' fill-opacity='0.58'/%3E%3C/svg%3E");
       background-repeat: repeat-x;
-      background-size: 64px 12px;
+      background-size: 72px 14px;
     }
-
     .frieze-light {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='12' viewBox='0 0 64 12'%3E%3Cline x1='0' y1='1' x2='64' y2='1' stroke='%23dfbe78' stroke-opacity='0.52' stroke-width='1'/%3E%3Cline x1='0' y1='11' x2='64' y2='11' stroke='%23dfbe78' stroke-opacity='0.52' stroke-width='1'/%3E%3Cpath d='M0 6 L8 2 L16 6 L8 10 Z' fill='none' stroke='%23f5efe4' stroke-opacity='0.42' stroke-width='1'/%3E%3Ccircle cx='24' cy='6' r='1.8' fill='%23dfbe78' fill-opacity='0.78'/%3E%3Cpath d='M32 6 L40 2 L48 6 L40 10 Z' fill='%23dfbe78' fill-opacity='0.26' stroke='%23f5efe4' stroke-opacity='0.42' stroke-width='1'/%3E%3Ccircle cx='56' cy='6' r='1.8' fill='%23dfbe78' fill-opacity='0.78'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14' viewBox='0 0 72 14'%3E%3Cline x1='0' y1='1' x2='72' y2='1' stroke='%23e2c27d' stroke-opacity='0.55' stroke-width='1.2'/%3E%3Cline x1='0' y1='13' x2='72' y2='13' stroke='%23e2c27d' stroke-opacity='0.55' stroke-width='1.2'/%3E%3Cpath d='M0 7 L9 2.5 L18 7 L9 11.5 Z' fill='none' stroke='%23f4ede0' stroke-opacity='0.44' stroke-width='1.1'/%3E%3Ccircle cx='27' cy='7' r='2' fill='%23e2c27d' fill-opacity='0.8'/%3E%3Cpath d='M36 7 L45 2.5 L54 7 L45 11.5 Z' fill='%23e2c27d' fill-opacity='0.28' stroke='%23f4ede0' stroke-opacity='0.44' stroke-width='1.1'/%3E%3Ccircle cx='63' cy='7' r='2' fill='%23e2c27d' fill-opacity='0.8'/%3E%3C/svg%3E");
     }
 
-    /* Верхняя панель */
+    /* Верхняя панель внутри холста */
     .topbar {
-      position: relative;
-      z-index: 10;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 82px;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 18px;
-      background: rgba(252, 248, 240, 0.94);
+      padding: 0 54px;
+      background: rgba(252, 248, 241, 0.90);
       border-bottom: 1.5px solid var(--rule);
-      backdrop-filter: blur(10px);
-      flex-shrink: 0;
+      backdrop-filter: blur(12px);
+      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
-    @media (min-width: 900px) { .topbar { padding: 10px 28px; } }
+    .topbar.on-dark {
+      background: rgba(11, 34, 29, 0.56);
+      border-bottom-color: rgba(226, 194, 125, 0.24);
+    }
 
-    .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand { display: inline-flex; align-items: center; gap: 14px; }
 
     .brand-seal {
-      width: 42px;
-      height: 42px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background: var(--spruce);
       color: var(--paper);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 3px 10px rgba(13, 38, 32, 0.22);
+      box-shadow: inset 0 0 0 1.5px rgba(226, 194, 125, 0.45), 0 4px 14px rgba(11, 34, 29, 0.24);
       flex-shrink: 0;
     }
     .brand-seal svg { width: 76%; height: 76%; }
-
-    .brand-seal-hero {
-      width: 92px;
-      height: 92px;
-      background: radial-gradient(circle at 30% 25%, #236153 0%, var(--spruce) 70%, var(--spruce-dark) 100%);
-      box-shadow: inset 0 0 0 2px rgba(223, 190, 120, 0.6), 0 16px 38px rgba(0, 0, 0, 0.30);
+    .brand-seal-xl {
+      width: 106px;
+      height: 106px;
+      background: radial-gradient(circle at 30% 25%, #235f52 0%, var(--spruce) 70%, var(--spruce-dark) 100%);
+      box-shadow: inset 0 0 0 2.5px rgba(226, 194, 125, 0.68), 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     .brand-name {
       font-family: var(--serif);
-      font-size: 20px;
+      font-size: 23px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--spruce);
-      white-space: nowrap;
+      transition: color 0.35s ease;
     }
+    .topbar.on-dark .brand-name { color: #fcf6ea; }
 
     .tabs {
-      display: none;
+      display: flex;
       align-items: center;
       gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      min-width: 0;
     }
-    .tabs::-webkit-scrollbar { display: none; }
-    @media (min-width: 980px) { .tabs { display: flex; } }
 
     .tab {
       appearance: none;
@@ -153,311 +169,263 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--sans);
-      font-size: 14.5px;
+      font-size: 17px;
       font-weight: 600;
-      min-height: 40px;
-      padding: 7px 14px;
+      padding: 10px 16px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
     }
     .tab:hover { color: var(--spruce); background: var(--spruce-tint); }
     .tab.active { color: #faf6ee; background: var(--spruce); }
 
-    .top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .topbar.on-dark .tab { color: rgba(244, 237, 224, 0.74); }
+    .topbar.on-dark .tab:hover { color: #fff; background: rgba(226, 194, 125, 0.16); }
+    .topbar.on-dark .tab.active { color: var(--spruce-dark); background: var(--gold-light); }
 
-    /* Крупные кнопки */
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+
     .btn {
       appearance: none;
       border: 1.5px solid var(--rule-strong);
       background: var(--paper);
       color: var(--spruce);
       font-family: var(--sans);
-      font-size: 15px;
-      font-weight: 600;
-      min-height: 44px;
-      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      min-height: 46px;
+      padding: 10px 22px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: all 0.15s ease;
       white-space: nowrap;
+      transition: all 0.2s var(--ease-out-expo);
     }
-    .btn:hover:not(:disabled) { border-color: var(--spruce); background: var(--spruce-tint); }
-    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .btn-primary { background: var(--spruce); border-color: var(--spruce); color: #faf6ee; }
-    .btn-primary:hover:not(:disabled) { background: var(--spruce-soft); border-color: var(--spruce-soft); color: #fff; }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--spruce); background: var(--spruce-tint); }
+    .btn:disabled { opacity: 0.32; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--spruce); border-color: var(--spruce); color: #fcf6ea; }
+    .btn-primary:hover:not(:disabled) { background: var(--spruce-mid); border-color: var(--spruce-mid); color: #fff; }
+
+    .topbar.on-dark .btn {
+      background: rgba(252, 248, 241, 0.12);
+      border-color: rgba(226, 194, 125, 0.45);
+      color: #fcf6ea;
+    }
+    .topbar.on-dark .btn:hover { background: rgba(226, 194, 125, 0.24); border-color: var(--gold-light); }
+    .topbar.on-dark .btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fffaf0;
+    }
+
+    /* Нижняя панель навигации */
+    .bottombar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 86px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 54px;
+      background: rgba(252, 248, 241, 0.92);
+      border-top: 1.5px solid var(--rule);
+      backdrop-filter: blur(12px);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+    .bottombar.on-dark {
+      background: rgba(11, 34, 29, 0.62);
+      border-top-color: rgba(226, 194, 125, 0.24);
+    }
+
     .btn-nav {
       min-height: 56px;
-      padding: 14px 36px;
-      font-size: 18px;
+      padding: 13px 36px;
+      font-size: 19px;
       font-weight: 700;
     }
-    .btn-nav.btn-primary { box-shadow: 0 7px 20px rgba(20, 59, 51, 0.28); }
-    .budget-btn {
-      min-height: 50px;
-      padding: 12px 24px;
-      font-size: 16.5px;
+    .btn-nav.btn-primary { box-shadow: 0 10px 26px rgba(19, 57, 49, 0.28); }
+    .bottombar.on-dark .btn-nav {
+      background: rgba(252, 248, 241, 0.12);
+      border-color: rgba(226, 194, 125, 0.45);
+      color: #fcf6ea;
     }
-    .btn-sm-hide { display: none; }
-    @media (min-width: 640px) { .btn-sm-hide { display: inline-flex; align-items: center; } }
+    .bottombar.on-dark .btn-nav.btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fffaf0;
+      box-shadow: 0 10px 26px rgba(184, 138, 53, 0.35);
+    }
 
-    /* Рабочая сцена */
-    .stage {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
+    .progress-center {
       display: flex;
+      align-items: center;
+      gap: 20px;
+      flex: 1;
+      max-width: 640px;
+      margin: 0 32px;
     }
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--linen-deep);
+      overflow: hidden;
+    }
+    .bottombar.on-dark .progress-track { background: rgba(244, 237, 224, 0.18); }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--spruce) 0%, var(--gold) 65%, var(--cinnabar) 100%);
+      transition: width 0.45s var(--ease-out-expo);
+    }
+    .bottombar.on-dark .progress-fill {
+      background: linear-gradient(90deg, var(--gold-light) 0%, #f5d896 70%, var(--cinnabar) 100%);
+    }
+    .counter {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--spruce);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .bottombar.on-dark .counter { color: var(--gold-light); }
 
-    /* Крупные боковые стрелки */
+    /* Боковые стрелки внутри холста */
     .side-arrow {
-      display: none;
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      z-index: 8;
+      z-index: 25;
       width: 68px;
       height: 68px;
       border-radius: 50%;
       border: 2px solid var(--rule-strong);
-      background: rgba(252, 248, 240, 0.92);
+      background: rgba(252, 248, 241, 0.88);
       color: var(--spruce);
-      font-size: 42px;
+      font-size: 44px;
       line-height: 1;
-      padding: 0 0 5px;
+      padding: 0 0 6px;
       cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       backdrop-filter: blur(8px);
-      box-shadow: 0 12px 28px rgba(13, 38, 32, 0.16);
-      transition: all 0.18s ease;
+      box-shadow: 0 12px 30px rgba(11, 34, 29, 0.18);
+      transition: all 0.22s var(--ease-out-expo);
     }
     .side-arrow:hover:not(:disabled) {
       background: var(--spruce);
       border-color: var(--spruce);
       color: #fcf6ea;
-      transform: translateY(-50%) scale(1.07);
+      transform: translateY(-50%) scale(1.08);
     }
-    .side-arrow:disabled { opacity: 0.22; cursor: not-allowed; box-shadow: none; }
-    .side-arrow-prev { left: 16px; }
-    .side-arrow-next { right: 16px; }
-    @media (min-width: 1024px) { .side-arrow { display: inline-flex; } }
+    .side-arrow:disabled { opacity: 0.18; cursor: not-allowed; box-shadow: none; }
+    .side-prev { left: 20px; }
+    .side-next { right: 20px; }
+    .stage-16x9.dark-active .side-arrow {
+      background: rgba(11, 34, 29, 0.65);
+      border-color: rgba(226, 194, 125, 0.45);
+      color: var(--gold-light);
+    }
+    .stage-16x9.dark-active .side-arrow:hover:not(:disabled) {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* Слайды и кинематографичные переходы */
+    .slides {
+      position: absolute;
+      inset: 0;
+    }
 
     .slide {
-      display: none;
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scrollbar-width: none;
-      padding: clamp(14px, 2vh, 26px) 16px;
-      background: rgba(252, 248, 240, 0.78);
-      animation: fadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .slide::-webkit-scrollbar { display: none; }
-    .slide.active { display: flex; flex-direction: column; }
-
-    @media (min-width: 760px) {
-      .slide { overflow: hidden; padding: clamp(14px, 2.2vh, 28px) clamp(24px, 4vw, 68px); }
-    }
-    @media (min-width: 1024px) {
-      .slide { padding: clamp(14px, 2.2vh, 28px) 94px; }
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .slide-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1640px;
-      margin: auto;
+      position: absolute;
+      inset: 0;
+      padding: 112px 112px 108px;
       display: flex;
       flex-direction: column;
-      gap: clamp(14px, 2vh, 26px);
-      transform-origin: center center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(64px) scale(0.985);
+      transition: opacity 0.52s var(--ease-out-expo), transform 0.56s var(--ease-out-expo);
+      background: var(--linen);
+      overflow: hidden;
     }
 
-    .slide-hero {
+    .slide.from-left {
+      transform: translateX(-64px) scale(0.985);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 5;
+    }
+
+    .slide-dark {
       background:
-        radial-gradient(ellipse at 82% 22%, rgba(184, 138, 53, 0.26) 0%, transparent 52%),
-        radial-gradient(ellipse at 14% 88%, rgba(185, 58, 43, 0.20) 0%, transparent 48%),
+        radial-gradient(ellipse at 78% 22%, rgba(184, 138, 53, 0.24) 0%, transparent 50%),
+        radial-gradient(ellipse at 14% 86%, rgba(184, 57, 41, 0.20) 0%, transparent 48%),
         linear-gradient(138deg, var(--spruce) 0%, var(--spruce-dark) 100%);
       color: #f6efe2;
     }
 
     .slide-warm {
       background:
-        radial-gradient(ellipse at 88% 12%, rgba(184, 138, 53, 0.16) 0%, transparent 48%),
-        radial-gradient(ellipse at 6% 90%, rgba(185, 58, 43, 0.10) 0%, transparent 46%),
-        rgba(252, 248, 240, 0.90);
+        radial-gradient(ellipse at 92% 10%, rgba(184, 138, 53, 0.16) 0%, transparent 45%),
+        radial-gradient(ellipse at 4% 92%, rgba(184, 57, 41, 0.09) 0%, transparent 45%),
+        var(--paper);
     }
 
-    .hero-tree-bg {
+    /* Каскадное появление элементов внутри слайда */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.62s var(--ease-out-expo), transform 0.68s var(--ease-out-expo);
+      transition-delay: calc(var(--d, 0) * 85ms);
+    }
+    .slide.active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Живой Canvas на тёмных слайдах */
+    .constellation-canvas {
       position: absolute;
-      right: -40px;
-      bottom: -20px;
-      width: 540px;
-      height: 540px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      opacity: 0.22;
       z-index: 1;
     }
-    @media (max-width: 759px) { .hero-tree-bg { width: 300px; height: 300px; right: -60px; opacity: 0.13; } }
 
-    .watermark {
-      position: absolute;
-      right: -36px;
-      top: -36px;
-      width: 280px;
-      height: 280px;
-      pointer-events: none;
-      opacity: 0.055;
-      z-index: 1;
-    }
-
-    /* Крупная шапка раздела с номером главы и пиктограммой */
-    .section-head {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .section-num {
-      font-family: var(--serif);
-      font-size: clamp(38px, 4vw, 58px);
-      font-weight: 700;
-      line-height: 1;
-      color: var(--gold);
-      opacity: 0.78;
-      padding-right: 18px;
-      border-right: 2.5px solid var(--rule-strong);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-    .section-num-light {
-      color: var(--gold-light);
-      opacity: 0.9;
-      border-right-color: rgba(223, 190, 120, 0.42);
-    }
-
-    .section-icon {
-      width: clamp(54px, 4.2vw, 66px);
-      height: clamp(54px, 4.2vw, 66px);
-      border-radius: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: var(--spruce);
-      color: var(--gold-light);
-      box-shadow: 0 8px 20px rgba(20, 59, 51, 0.20);
-    }
-    .section-icon-cinnabar { background: var(--cinnabar); color: #fff8ed; }
-    .section-icon-gold { background: var(--gold); color: #fffaf0; }
-    .section-icon-light { background: rgba(223, 190, 120, 0.22); border: 1.5px solid rgba(223, 190, 120, 0.55); color: var(--gold-light); }
-    .section-icon svg { width: 54%; height: 54%; }
-
-    .section-titles {
-      flex: 1;
-      min-width: 240px;
+    .slide-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 24px;
     }
 
-    /* Крупный декоративный разделитель с ромбом */
-    .section-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-    }
-    .section-divider::before,
-    .section-divider::after {
-      content: "";
-      flex: 1;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(184, 138, 53, 0.12), rgba(20, 59, 51, 0.34), rgba(184, 138, 53, 0.12));
-    }
-    .section-divider-diamond {
-      width: 10px;
-      height: 10px;
-      transform: rotate(45deg);
-      background: var(--cinnabar);
-      border: 1.5px solid var(--gold);
-      flex-shrink: 0;
-    }
-    .section-divider-light::before,
-    .section-divider-light::after {
-      background: linear-gradient(90deg, rgba(223, 190, 120, 0.12), rgba(223, 190, 120, 0.65), rgba(223, 190, 120, 0.12));
-    }
-
-    /* Разделитель между блоками внутри слайда */
-    .sub-divider {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      margin: 2px 0;
-    }
-    .sub-divider::before,
-    .sub-divider::after {
-      content: "";
-      flex: 1;
-      height: 1.5px;
-      background: var(--rule-strong);
-    }
-    .sub-divider-label {
-      font-family: var(--serif);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--spruce);
-      padding: 6px 18px;
-      border-radius: 999px;
-      background: var(--linen-deep);
-      border: 1.5px solid var(--rule-strong);
-      white-space: nowrap;
-    }
-
-    /* Пиктограмма в карточке */
-    .card-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .icon-box {
-      width: clamp(46px, 3.6vw, 56px);
-      height: clamp(46px, 3.6vw, 56px);
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .icon-box svg { width: 54%; height: 54%; }
-    .icon-spruce { background: var(--spruce-tint); color: var(--spruce); border: 1px solid rgba(20, 59, 51, 0.22); }
-    .icon-cinnabar { background: var(--cinnabar-tint); color: var(--cinnabar); border: 1px solid rgba(185, 58, 43, 0.24); }
-    .icon-gold { background: var(--gold-tint); color: #8c651f; border: 1px solid rgba(184, 138, 53, 0.30); }
-
+    /* Типографика 1920x1080 */
     .eyebrow {
-      font-size: clamp(13px, 1.05vw, 16px);
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--cinnabar);
     }
@@ -466,9 +434,9 @@
     h1 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(48px, 6.2vw, 92px);
-      line-height: 1.02;
-      letter-spacing: -0.015em;
+      font-size: 108px;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
       font-weight: 700;
       color: #fcf6ea;
     }
@@ -476,9 +444,9 @@
     h2 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(30px, 3.4vw, 52px);
-      line-height: 1.1;
-      letter-spacing: -0.01em;
+      font-size: 52px;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
       font-weight: 700;
       color: var(--spruce);
     }
@@ -486,799 +454,1137 @@
     h3 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(21px, 1.8vw, 27px);
+      font-size: 27px;
       line-height: 1.2;
       color: var(--spruce);
     }
 
-    .manifesto-lead {
-      margin: 0;
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .section-num {
       font-family: var(--serif);
-      font-size: clamp(22px, 2.3vw, 32px);
-      line-height: 1.35;
-      color: #f3e6ca;
-      max-width: 1080px;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 0.9;
+      color: var(--gold);
+      opacity: 0.8;
+      padding-right: 22px;
+      border-right: 3px solid var(--rule-strong);
+      font-variant-numeric: tabular-nums;
     }
+    .section-num-light { color: var(--gold-light); border-right-color: rgba(226, 194, 125, 0.45); }
 
-    .manifesto-quote {
-      margin: 0;
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(22px, 2.2vw, 32px);
-      line-height: 1.4;
-      color: var(--spruce);
-      padding: clamp(16px, 2.2vh, 24px) 28px;
-      border-left: 6px solid var(--cinnabar);
-      background: linear-gradient(90deg, rgba(185, 58, 43, 0.09) 0%, rgba(252, 248, 240, 0.25) 100%);
-      border-radius: 0 16px 16px 0;
-    }
-
-    .hero-note {
-      margin: 0;
-      font-size: clamp(17px, 1.45vw, 22px);
-      line-height: 1.54;
-      color: rgba(246, 239, 226, 0.88);
-      max-width: 960px;
-    }
-
-    .hero-head-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(14px, 1.8vw, 24px);
-    }
-    @media (min-width: 760px) {
-      .story-grid-2 { grid-template-columns: repeat(2, 1fr); }
-      .story-grid-3 { grid-template-columns: repeat(3, 1fr); }
-      .story-grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 1080px) { .story-grid-4 { grid-template-columns: repeat(4, 1fr); } }
-
-    .card {
-      padding: clamp(18px, 2.2vh, 28px) clamp(20px, 2vw, 30px);
+    .section-icon {
+      width: 68px;
+      height: 68px;
       border-radius: 18px;
-      background: linear-gradient(180deg, #fffdf9 0%, #f6efe2 100%);
-      border: 1.5px solid var(--rule);
-      box-shadow: 0 10px 26px rgba(13, 38, 32, 0.06);
-      display: flex;
-      flex-direction: column;
-      gap: clamp(10px, 1.4vh, 14px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--spruce);
+      color: var(--gold-light);
+      box-shadow: 0 10px 24px rgba(19, 57, 49, 0.22);
     }
-    .card-spruce { border-top: 5px solid var(--spruce); }
-    .card-cinnabar { border-top: 5px solid var(--cinnabar); }
-    .card-gold { border-top: 5px solid var(--gold); }
-    .card-featured {
-      background: linear-gradient(150deg, #f5ecdc 0%, #ebdfc7 100%);
-      border: 2px solid var(--spruce);
-      border-top: 5px solid var(--cinnabar);
+    .section-icon-cinnabar { background: var(--cinnabar); color: #fff8ed; }
+    .section-icon-gold { background: var(--gold); color: #fffaf0; }
+    .section-icon-light { background: rgba(226, 194, 125, 0.22); border: 2px solid rgba(226, 194, 125, 0.6); color: var(--gold-light); }
+    .section-icon svg { width: 34px; height: 34px; }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(184, 138, 53, 0.14), rgba(19, 57, 49, 0.36), rgba(184, 138, 53, 0.14));
+    }
+    .section-divider-light::before,
+    .section-divider-light::after {
+      background: linear-gradient(90deg, rgba(226, 194, 125, 0.12), rgba(226, 194, 125, 0.65), rgba(226, 194, 125, 0.12));
+    }
+    .diamond {
+      width: 12px;
+      height: 12px;
+      transform: rotate(45deg);
+      background: var(--cinnabar);
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
     }
 
-    .card p {
-      margin: 0;
-      font-size: clamp(16px, 1.32vw, 20px);
-      line-height: 1.48;
-      color: var(--ink-muted);
-    }
-
-    .card ul {
-      margin: 0;
-      padding-left: 22px;
-      font-size: clamp(16px, 1.32vw, 20px);
-      line-height: 1.46;
-      color: var(--ink-muted);
+    .sub-divider {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+    }
+    .sub-divider::before,
+    .sub-divider::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: var(--rule-strong);
+    }
+    .sub-divider-label {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--spruce);
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: var(--linen-deep);
+      border: 1.5px solid var(--rule-strong);
+      white-space: nowrap;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
-      font-size: clamp(13px, 1vw, 15px);
+      font-size: 15px;
       font-weight: 700;
-      align-self: flex-start;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .badge-spruce { background: var(--spruce-tint); color: var(--spruce); }
     .badge-cinnabar { background: var(--cinnabar-tint); color: var(--cinnabar); }
     .badge-gold { background: var(--gold-tint); color: #8c651f; }
-    .badge-hero {
-      background: rgba(246, 239, 226, 0.12);
-      border: 1.5px solid rgba(223, 190, 120, 0.45);
-      color: #f8efd9;
+    .badge-hero { background: rgba(246, 239, 226, 0.12); border: 1.5px solid rgba(226, 194, 125, 0.45); color: #f8efd9; }
+    .badge-hero-gold { background: rgba(184, 138, 53, 0.30); border: 1.5px solid rgba(226, 194, 125, 0.72); color: #fff4d2; }
+
+    .icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .badge-hero-gold {
-      background: rgba(184, 138, 53, 0.28);
-      border: 1.5px solid rgba(223, 190, 120, 0.68);
-      color: #fff2ce;
+    .icon-box svg { width: 28px; height: 28px; }
+    .icon-spruce { background: var(--spruce-tint); color: var(--spruce); border: 1.5px solid rgba(19, 57, 49, 0.22); }
+    .icon-cinnabar { background: var(--cinnabar-tint); color: var(--cinnabar); border: 1.5px solid rgba(184, 57, 41, 0.26); }
+    .icon-gold { background: var(--gold-tint); color: #8c651f; border: 1.5px solid rgba(184, 138, 53, 0.32); }
+
+    .card {
+      padding: 26px 30px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f6efe2 100%);
+      border: 1.5px solid var(--rule);
+      box-shadow: 0 12px 32px rgba(11, 34, 29, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-spruce { border-top: 5px solid var(--spruce); }
+    .card-cinnabar { border-top: 5px solid var(--cinnabar); }
+    .card-gold { border-top: 5px solid var(--gold); }
+    .card-featured {
+      background: linear-gradient(145deg, #f5ecdc 0%, #e9dcc2 100%);
+      border: 2px solid var(--spruce);
+      border-top: 6px solid var(--cinnabar);
+    }
+    .card-spruce-dark {
+      background: linear-gradient(145deg, var(--spruce) 0%, var(--spruce-dark) 100%);
+      border: 2px solid rgba(226, 194, 125, 0.45);
+      border-top: 6px solid var(--gold-light);
+      color: #f6efe2;
+    }
+    .card-spruce-dark h3 { color: #fcf6ea; }
+    .card-spruce-dark li, .card-spruce-dark p { color: rgba(246, 239, 226, 0.88); }
+
+    .card p { margin: 0; font-size: 20px; line-height: 1.48; color: var(--ink-muted); }
+    .card ul { margin: 0; padding-left: 24px; font-size: 20px; line-height: 1.46; color: var(--ink-muted); display: flex; flex-direction: column; gap: 9px; }
+
+    .callout {
+      padding: 20px 28px;
+      border-radius: 16px;
+      background: var(--spruce-tint);
+      border-left: 6px solid var(--spruce);
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .callout-gold { background: var(--gold-tint); border-left-color: var(--gold); }
+
+    /* СЛАЙД 1: ПОСТЕР 60 / 40 */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+      height: 100%;
+    }
+    .hero-arch {
+      position: relative;
+      height: 760px;
+      border-radius: 340px 340px 28px 28px;
+      border: 2px solid rgba(226, 194, 125, 0.48);
+      background: radial-gradient(ellipse at 50% 35%, rgba(226, 194, 125, 0.14) 0%, rgba(11, 34, 29, 0.65) 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 48px 40px 36px;
+      box-shadow: inset 0 0 60px rgba(226, 194, 125, 0.10), 0 30px 70px rgba(0, 0, 0, 0.30);
+    }
+    .hero-arch::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 330px 330px 20px 20px;
+      border: 1px dashed rgba(226, 194, 125, 0.32);
+      pointer-events: none;
     }
 
-    .money {
+    /* СЛАЙД 2: ЖУРНАЛЬНЫЙ РАЗВОРОТ 42 / 58 */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+      align-items: stretch;
+      flex: 1;
+    }
+    .big-quote-box {
+      padding: 36px 38px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, var(--spruce) 0%, var(--spruce-dark) 100%);
+      color: #f6efe2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5px solid rgba(226, 194, 125, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .big-quote-mark {
       font-family: var(--serif);
-      font-size: clamp(24px, 2.2vw, 33px);
+      font-size: 120px;
+      line-height: 0.6;
+      color: var(--gold-light);
+      opacity: 0.45;
+    }
+    .big-quote-text {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 31px;
+      line-height: 1.38;
+      color: #fcf5e7;
+      margin: 12px 0 24px;
+    }
+    .story-rows {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .story-row {
+      padding: 24px 28px;
+      border-radius: 18px;
+      background: var(--paper);
+      border: 1.5px solid var(--rule);
+      border-left: 6px solid var(--spruce);
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      box-shadow: 0 10px 26px rgba(11, 34, 29, 0.05);
+    }
+
+    /* СЛАЙД 3: МАКЕТ ТЕЛЕФОНА + 2x2 */
+    .phone-split {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 48px;
+      align-items: center;
+      flex: 1;
+    }
+    .phone-frame {
+      width: 410px;
+      height: 680px;
+      margin: 0 auto;
+      border-radius: 46px;
+      background: #141c19;
+      padding: 16px;
+      box-shadow: 0 32px 70px rgba(11, 34, 29, 0.28), 0 0 0 2px rgba(184, 138, 53, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-screen {
+      flex: 1;
+      border-radius: 34px;
+      background: var(--linen);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+    .phone-notch {
+      width: 110px;
+      height: 18px;
+      border-radius: 999px;
+      background: #141c19;
+      margin: 0 auto 10px;
+    }
+    .wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+    }
+    .wave-bar {
+      width: 4px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      animation: wavePulse 1.2s ease-in-out infinite;
+    }
+    @keyframes wavePulse {
+      0%, 100% { height: 8px; opacity: 0.55; }
+      50% { height: 26px; opacity: 1; }
+    }
+
+    /* СЛАЙД 4: ГРАНТЫ */
+    .grants-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      flex: 1;
+    }
+    .money-big {
+      font-family: var(--serif);
+      font-size: 40px;
       font-weight: 700;
       color: var(--cinnabar);
+      line-height: 1.05;
       font-variant-numeric: tabular-nums;
     }
 
-    .fact-num {
+    /* СЛАЙД 5: СМЕТА АСИММЕТРИЧНАЯ */
+    .budget-layout {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 44px;
+      align-items: stretch;
+      flex: 1;
+    }
+    .budget-kpis-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .kpi-card {
+      padding: 24px 28px;
+      border-radius: 18px;
+      background: var(--linen-deep);
+      border: 1.5px solid var(--rule-strong);
+    }
+    .kpi-label { font-size: 17px; color: var(--ink-muted); font-weight: 600; }
+    .kpi-val {
       font-family: var(--serif);
-      font-size: clamp(32px, 2.8vw, 42px);
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--spruce);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .bars-box {
+      padding: 28px 34px;
+      border-radius: 20px;
+      background: var(--paper);
+      border: 1.5px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .bar-head { display: flex; justify-content: space-between; gap: 12px; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .bar-val { font-family: var(--serif); font-weight: 700; color: var(--spruce); font-variant-numeric: tabular-nums; }
+    .bar-track { height: 18px; border-radius: 999px; background: var(--linen-deep); overflow: hidden; border: 1px solid var(--rule); }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.65s var(--ease-out-expo); }
+    .budget-btn { min-height: 54px; padding: 12px 26px; font-size: 18px; }
+
+    /* СЛАЙД 6: БОЛЬШИЕ ЦИФРЫ (4 редакционные колонки) */
+    .editorial-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      flex: 1;
+      align-items: stretch;
+      background: var(--paper);
+      border-radius: 22px;
+      border: 1.5px solid var(--rule);
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(11, 34, 29, 0.06);
+    }
+    .ed-col {
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-right: 1.5px solid var(--rule);
+    }
+    .ed-col:last-child { border-right: none; }
+    .ed-big {
+      font-family: var(--serif);
+      font-size: 46px;
       font-weight: 700;
       color: var(--spruce);
       line-height: 1.05;
       font-variant-numeric: tabular-nums;
     }
 
-    .hero-pillars {
+    /* СЛАЙД 7: КОНТРАСТНОЕ ПАРТНЁРСТВО */
+    .partner-top { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .partner-bottom { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+    /* СЛАЙД 8: ЛИНИЯ ВРЕМЕНИ И ФИНАЛ */
+    .timeline-row {
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      padding-top: 16px;
-      border-top: 1.5px solid rgba(223, 190, 120, 0.34);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
     }
-    @media (min-width: 720px) { .hero-pillars { grid-template-columns: repeat(3, 1fr); } }
-    .pillar-title {
-      font-size: 15px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold-light);
-      font-weight: 700;
-      margin-bottom: 4px;
+    .timeline-row::before {
+      content: "";
+      position: absolute;
+      top: 44px;
+      left: 60px;
+      right: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-light), rgba(226, 194, 125, 0.35), var(--gold-light));
+      z-index: 0;
     }
-    .pillar-text { font-family: var(--serif); font-size: clamp(19px, 1.6vw, 24px); color: #faf3e4; }
-
-    .callout {
-      padding: clamp(15px, 2vh, 22px) 26px;
-      border-radius: 16px;
-      background: var(--spruce-tint);
-      border-left: 6px solid var(--spruce);
-      font-size: clamp(16px, 1.32vw, 20px);
-      line-height: 1.48;
-      color: var(--ink);
-    }
-    .callout-gold { background: var(--gold-tint); border-left-color: var(--gold); }
-
-    .cta-dark {
-      padding: clamp(18px, 2.4vh, 26px) 30px;
-      border-radius: 18px;
-      background: rgba(13, 38, 32, 0.78);
-      border: 1.5px solid rgba(223, 190, 120, 0.48);
-      border-left: 6px solid var(--gold-light);
-      color: #f6efe2;
+    .week-box {
+      position: relative;
+      z-index: 2;
+      padding: 26px 26px 28px;
+      border-radius: 20px;
+      background: rgba(252, 248, 241, 0.10);
+      border: 1.5px solid rgba(226, 194, 125, 0.42);
+      backdrop-filter: blur(8px);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .week-dot {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #fffaf0;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 6px rgba(11, 34, 29, 0.85);
+    }
+    .cta-box {
+      padding: 30px 38px;
+      border-radius: 22px;
+      background: rgba(11, 34, 29, 0.78);
+      border: 2px solid rgba(226, 194, 125, 0.55);
+      border-left: 8px solid var(--gold-light);
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 28px;
     }
-
     .contact-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 58px;
-      padding: 15px 34px;
+      min-height: 66px;
+      padding: 18px 42px;
       border-radius: 999px;
       background: var(--gold);
       color: #fffaf0;
       text-decoration: none;
-      font-size: 18px;
+      font-size: 22px;
       font-weight: 700;
-      box-shadow: 0 8px 22px rgba(184, 138, 53, 0.36);
-      transition: all 0.15s ease;
+      white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(184, 138, 53, 0.40);
+      transition: all 0.2s var(--ease-out-expo);
     }
-    .contact-btn:hover { background: #9b7024; transform: translateY(-1px); }
-
-    /* Интерактивная смета */
-    .budget-switch { display: flex; flex-wrap: wrap; gap: 12px; }
-    .budget-kpis { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 720px) { .budget-kpis { grid-template-columns: repeat(3, 1fr); } }
-    .kpi-box {
-      padding: 16px 22px;
-      border-radius: 16px;
-      background: var(--linen-deep);
-      border: 1.5px solid var(--rule-strong);
-    }
-    .kpi-label { font-size: 15px; color: var(--ink-muted); font-weight: 500; }
-    .kpi-val {
-      font-family: var(--serif);
-      font-size: clamp(28px, 2.4vw, 36px);
-      font-weight: 700;
-      color: var(--spruce);
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-    .bars { display: flex; flex-direction: column; gap: 14px; }
-    .bar-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: clamp(16px, 1.35vw, 20px); margin-bottom: 6px; font-weight: 500; }
-    .bar-val { font-family: var(--serif); font-weight: 700; color: var(--spruce); font-variant-numeric: tabular-nums; }
-    .bar-track { height: 16px; width: 100%; border-radius: 999px; background: var(--linen-deep); overflow: hidden; border: 1px solid var(--rule); }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-
-    /* Нижняя панель навигации */
-    .bottombar {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
-      background: rgba(252, 248, 240, 0.95);
-      border-top: 1.5px solid var(--rule);
-      backdrop-filter: blur(10px);
-      flex-shrink: 0;
-    }
-    @media (min-width: 900px) { .bottombar { padding: 12px 32px; } }
-
-    .progress-wrap { flex: 1; height: 7px; border-radius: 999px; background: var(--linen-deep); overflow: hidden; max-width: 480px; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--spruce) 0%, var(--gold) 65%, var(--cinnabar) 100%); border-radius: 999px; transition: width 0.25s ease; }
-
-    .counter { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-    .step-label {
-      font-family: var(--serif);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cinnabar);
-    }
-
-    .week-card {
-      padding: 22px 24px;
-      border-radius: 18px;
-      background: rgba(252, 248, 240, 0.10);
-      border: 1.5px solid rgba(223, 190, 120, 0.38);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .week-num {
-      font-family: var(--serif);
-      font-size: clamp(36px, 3vw, 48px);
-      font-weight: 700;
-      color: var(--gold-light);
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
+    .contact-btn:hover { background: #9b7024; transform: translateY(-2px) scale(1.03); }
 
     /* Режим "Все слайды" / Печать */
-    .deck-shell.all-mode { height: auto; min-height: 100dvh; overflow: visible; }
-    .deck-shell.all-mode .stage { flex-direction: column; overflow: visible; }
-    .deck-shell.all-mode .slide {
-      display: flex !important;
+    .viewport.all-mode {
       height: auto;
-      min-height: 90vh;
+      display: block;
       overflow: visible;
-      border-bottom: 2px solid var(--rule-strong);
+      background: var(--linen-deep);
+      padding: 28px 0;
+    }
+    .viewport.all-mode .stage-16x9 {
+      transform: none !important;
+      width: min(1200px, 94vw);
+      height: auto;
+      margin: 0 auto;
+      background: transparent;
+      box-shadow: none;
+      overflow: visible;
+    }
+    .viewport.all-mode .topbar,
+    .viewport.all-mode .bottombar,
+    .viewport.all-mode .side-arrow { display: none !important; }
+    .viewport.all-mode .slides { position: static; display: flex; flex-direction: column; gap: 28px; }
+    .viewport.all-mode .slide {
+      position: relative;
+      inset: auto;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      transform: none !important;
+      padding: 48px 54px;
+      border-radius: 20px;
+      min-height: 680px;
       page-break-after: always;
       break-after: page;
     }
-    .deck-shell.all-mode .bottombar,
-    .deck-shell.all-mode .tabs,
-    .deck-shell.all-mode .side-arrow { display: none !important; }
-    .deck-shell.all-mode .slide-content { transform: none !important; }
+    .viewport.all-mode .reveal { opacity: 1 !important; transform: none !important; }
+    .exit-all-bar {
+      display: none;
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .viewport.all-mode .exit-all-bar { display: flex; }
 
-    @media print {
-      .topbar, .bottombar, .side-arrow { display: none !important; }
-      html, body { height: auto !important; overflow: visible !important; }
-      .deck-shell { height: auto !important; overflow: visible !important; }
-      .stage { display: block !important; overflow: visible !important; }
-      .slide {
-        display: flex !important;
-        height: auto !important;
-        min-height: 95vh !important;
-        overflow: visible !important;
-        page-break-after: always;
-        break-after: page;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+    /* Мобильная адаптация (< 768px) */
+    @media (max-width: 767px) {
+      .viewport { background: var(--linen); }
+      .stage-16x9 {
+        width: 100vw !important;
+        height: 100dvh !important;
+        transform: none !important;
+        box-shadow: none;
       }
-      .slide-content { transform: none !important; }
+      .topbar { height: 60px; padding: 0 14px; }
+      .brand-seal { width: 34px; height: 34px; }
+      .brand-name { font-size: 16px; }
+      .tabs, .side-arrow, .hide-mobile { display: none !important; }
+      .btn { font-size: 13px; min-height: 36px; padding: 6px 12px; }
+      .bottombar { height: 68px; padding: 0 14px calc(6px + env(safe-area-inset-bottom)); }
+      .btn-nav { min-height: 44px; padding: 8px 18px; font-size: 14px; }
+      .progress-center { margin: 0 10px; gap: 10px; }
+      .counter { font-size: 13px; }
+      .slide { padding: 74px 16px 82px; overflow-y: auto; scrollbar-width: none; justify-content: flex-start; }
+      .slide::-webkit-scrollbar { display: none; }
+      .slide-inner { height: auto; gap: 16px; }
+      h1 { font-size: 46px; }
+      h2 { font-size: 26px; }
+      h3 { font-size: 19px; }
+      .section-num { font-size: 32px; padding-right: 12px; }
+      .section-icon { width: 44px; height: 44px; }
+      .section-icon svg { width: 22px; height: 22px; }
+      .hero-layout, .editorial-split, .phone-split, .grants-grid, .budget-layout, .editorial-cols, .partner-top, .partner-bottom, .timeline-row {
+        grid-template-columns: 1fr !important;
+        gap: 14px;
+      }
+      .hero-arch { height: auto; border-radius: 24px; padding: 24px 18px; }
+      .phone-frame { width: 100%; max-width: 320px; height: 420px; border-radius: 30px; }
+      .big-quote-text { font-size: 20px; }
+      .card p, .card ul, .callout, .bar-head { font-size: 14.5px; }
+      .money-big, .kpi-val, .ed-big { font-size: 26px; }
+      .ed-col { border-right: none; border-bottom: 1.5px solid var(--rule); padding: 20px; }
+      .timeline-row::before { display: none; }
+      .cta-box { flex-direction: column; align-items: flex-start; padding: 20px; }
+      .contact-btn { width: 100%; font-size: 16px; min-height: 50px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .reveal, .bar-fill, .wave-bar { transition: none !important; animation: none !important; }
+    }
+
+    @page { size: landscape; margin: 0; }
+    @media print {
+      .exit-all-bar { display: none !important; }
+      .viewport.all-mode { padding: 0; background: #fff; }
+      .viewport.all-mode .stage-16x9 { width: 100%; }
+      .viewport.all-mode .slide { border-radius: 0; min-height: 100vh; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
-  <div id="shell" class="deck-shell">
+  <div id="viewport" class="viewport">
+    <div class="exit-all-bar">
+      <button id="exitAllBtn" class="btn btn-primary">Вернуться к слайдам</button>
+      <button id="printAllBtn" class="btn">Сохранить в PDF / Печать</button>
+    </div>
 
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-seal" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="28.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25"/>
-            <path d="M32 48V24M32 48C27.5 48 23.5 49.8 20.5 52.2M32 48C36.5 48 40.5 49.8 43.5 52.2M32 36C26 35 21.5 31 19 25.5M32 36C38 35 42.5 31 45 25.5M32 27C28 24.5 25.5 21 24 17.5M32 27C36 24.5 38.5 21 40 17.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M32 10.5C34.8 14 35.4 17.8 32 21.5C28.6 17.8 29.2 14 32 10.5Z" fill="#dfbe78"/>
-            <circle cx="18.2" cy="24" r="2.9" fill="#dfbe78"/><circle cx="45.8" cy="24" r="2.9" fill="#dfbe78"/><circle cx="23.2" cy="16" r="2.7" fill="currentColor"/><circle cx="40.8" cy="16" r="2.7" fill="currentColor"/>
-          </svg>
-        </span>
-        <span class="brand-name">МОЙ РОД</span>
-      </div>
-
-      <div id="tabs" class="tabs" role="tablist"></div>
-
-      <div class="top-actions">
-        <button id="fullscreenBtn" class="btn btn-sm-hide" title="На весь экран (клавиша F)">На весь экран</button>
-        <button id="modeBtn" class="btn">Все слайды</button>
-        <button id="printBtn" class="btn btn-primary btn-sm-hide">Печать</button>
-      </div>
-    </header>
-
-    <main id="stage" class="stage">
-      <button id="sidePrevBtn" class="side-arrow side-arrow-prev" type="button" aria-label="Предыдущий слайд">‹</button>
-      <button id="sideNextBtn" class="side-arrow side-arrow-next" type="button" aria-label="Следующий слайд">›</button>
-
-      <!-- СЛАЙД 1: ТИТУЛ-МАНИФЕСТ -->
-      <section class="slide slide-hero active" data-title="Манифест">
-        <svg class="hero-tree-bg" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <g stroke="#dfbe78" stroke-width="1.8" stroke-linecap="round">
-            <path d="M210 392 C210 322, 208 265, 210 188"/><path d="M210 322 C174 304, 144 268, 122 222"/><path d="M210 306 C246 288, 278 256, 300 210"/>
-            <path d="M210 262 C166 234, 128 205, 92 158"/><path d="M210 250 C254 222, 292 192, 328 148"/>
-            <path d="M210 214 C180 180, 158 146, 146 100"/><path d="M210 208 C240 176, 262 140, 274 94"/>
-            <path d="M210 188 C210 144, 210 104, 210 60"/><path d="M210 392 C178 398, 150 407, 122 415"/><path d="M210 392 C242 398, 270 407, 298 415"/>
-          </g>
-          <g fill="#dfbe78" fill-opacity="0.35" stroke="#f6efe2" stroke-opacity="0.6" stroke-width="1">
-            <path d="M210 40 L222 56 L210 72 L198 56 Z"/><path d="M146 82 L158 98 L146 114 L134 98 Z"/><path d="M274 76 L286 92 L274 108 L262 92 Z"/>
-          </g>
-          <circle cx="210" cy="204" r="170" stroke="#dfbe78" stroke-dasharray="6 8" stroke-width="1" stroke-opacity="0.48"/>
-        </svg>
-
-        <div class="slide-content">
-          <div class="hero-head-row">
-            <span class="brand-seal brand-seal-hero" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="32" cy="32" r="28.5" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.25"/>
-                <path d="M32 48V24M32 48C27.5 48 23.5 49.8 20.5 52.2M32 48C36.5 48 40.5 49.8 43.5 52.2M32 36C26 35 21.5 31 19 25.5M32 36C38 35 42.5 31 45 25.5M32 27C28 24.5 25.5 21 24 17.5M32 27C36 24.5 38.5 21 40 17.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M32 10.5C34.8 14 35.4 17.8 32 21.5C28.6 17.8 29.2 14 32 10.5Z" fill="#dfbe78"/>
-                <circle cx="18.2" cy="24" r="2.9" fill="#dfbe78"/><circle cx="45.8" cy="24" r="2.9" fill="#dfbe78"/><circle cx="23.2" cy="16" r="2.7" fill="currentColor"/><circle cx="40.8" cy="16" r="2.7" fill="currentColor"/>
-              </svg>
-            </span>
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <span class="badge badge-hero-gold">Россия · Родная земля · Семья</span>
-              <span class="badge badge-hero">Работающее приложение</span>
-              <span class="badge badge-hero">Данные хранятся в РФ</span>
-            </div>
-          </div>
-
-          <div class="section-divider section-divider-light"><span class="section-divider-diamond"></span></div>
-
-          <div style="display:flex; flex-direction:column; gap:14px;">
-            <div class="eyebrow eyebrow-gold">Партнёрская презентация · Манифест памяти и корней</div>
-            <h1>МОЙ РОД</h1>
-            <p class="manifesto-lead">Любовь к Родине начинается не с лозунгов. Она начинается в тот день, когда человек узнаёт имя своего прадеда, слышит живой голос бабушки и видит на карте деревню, откуда вышла его семья.</p>
-            <p class="hero-note">Мы создаём бережный цифровой дом для русской семейной памяти. Приложение уже работает - теперь проекту нужны сильные партнёры в России, чтобы вырастить из него большое народное дело.</p>
-          </div>
-
-          <div class="frieze frieze-light"></div>
-          <div class="hero-pillars">
-            <div><div class="pillar-title">01 · Корни</div><div class="pillar-text">Знать свой род и место силы на карте России</div></div>
-            <div><div class="pillar-title">02 · Голоса</div><div class="pillar-text">Успеть записать старших, пока они рядом</div></div>
-            <div><div class="pillar-title">03 · Правда</div><div class="pillar-text">Каждый факт подтверждён архивом, а не домыслом</div></div>
-          </div>
+    <div id="stage" class="stage-16x9 dark-active">
+      <!-- Верхняя панель -->
+      <header id="topbar" class="topbar on-dark">
+        <div class="brand">
+          <span class="brand-seal" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="28.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25"/>
+              <path d="M32 48V24M32 48C27.5 48 23.5 49.8 20.5 52.2M32 48C36.5 48 40.5 49.8 43.5 52.2M32 36C26 35 21.5 31 19 25.5M32 36C38 35 42.5 31 45 25.5M32 27C28 24.5 25.5 21 24 17.5M32 27C36 24.5 38.5 21 40 17.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 10.5C34.8 14 35.4 17.8 32 21.5C28.6 17.8 29.2 14 32 10.5Z" fill="#e2c27d"/>
+              <circle cx="18.2" cy="24" r="2.9" fill="#e2c27d"/><circle cx="45.8" cy="24" r="2.9" fill="#e2c27d"/><circle cx="23.2" cy="16" r="2.7" fill="currentColor"/><circle cx="40.8" cy="16" r="2.7" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">МОЙ РОД</span>
         </div>
-      </section>
 
-      <!-- СЛАЙД 2: ЗАЧЕМ ЭТО -->
-      <section class="slide slide-warm" data-title="Зачем это">
-        <svg class="watermark" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-          <path d="M100 10 L190 100 L100 190 L10 100 Z" stroke="#143b33" stroke-width="2"/>
-          <path d="M100 35 L165 100 L100 165 L35 100 Z" stroke="#b93a2b" stroke-width="1.5"/>
-          <path d="M100 60 L140 100 L100 140 L60 100 Z" stroke="#b88a35" stroke-width="1.5"/>
-        </svg>
-        <div class="slide-content">
-          <div class="section-head">
-            <span class="section-num">02</span>
-            <span class="section-icon section-icon-cinnabar" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-6.2A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9Z"/></svg>
-            </span>
-            <div class="section-titles">
-              <span class="eyebrow">Почему это болит и почему это важно</span>
-              <h2>Нельзя любить землю, не зная, кто по ней ходил до тебя</h2>
-            </div>
-          </div>
+        <nav id="tabs" class="tabs" role="tablist"></nav>
 
-          <div class="section-divider"><span class="section-divider-diamond"></span></div>
-
-          <blockquote class="manifesto-quote">«Когда в семье помнят имя прадеда, его деревню, ремесло и дорогу с войны - страна перестаёт быть точкой на карте. Она становится родным домом.»</blockquote>
-
-          <div class="story-grid story-grid-3">
-            <div class="card card-cinnabar">
-              <div class="card-top">
-                <span class="icon-box icon-cinnabar" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
-                </span>
-                <h3>Уходит живой голос эпохи</h3>
-              </div>
-              <p>Меньше становится тех, кто помнит послевоенные дворы, старые названия сёл и семейные песни. Не запишем сегодня - завтра уже не спросим.</p>
-            </div>
-
-            <div class="card card-spruce">
-              <div class="card-top">
-                <span class="icon-box icon-spruce" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-                </span>
-                <h3>Память должна жить дома</h3>
-              </div>
-              <p>Иностранные сайты поиска родни закрываются для России. Отдавать личные фото и имена русских семей на чужие хранилища неправильно.</p>
-            </div>
-
-            <div class="card card-gold">
-              <div class="card-top">
-                <span class="icon-box icon-gold" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H2V5Z"/><path d="M22 5h-7a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h8V5Z"/></svg>
-                </span>
-                <h3>Честность вместо сказок</h3>
-              </div>
-              <p>Обычные программы часто выдумывают предков. Лучше честно сказать «здесь пока пробел», чем приписать семье чужого человека.</p>
-            </div>
-          </div>
-
-          <div class="frieze"></div>
+        <div class="top-actions">
+          <button id="fullscreenBtn" class="btn hide-mobile" title="Клавиша F">На весь экран</button>
+          <button id="modeBtn" class="btn">Все слайды</button>
+          <button id="printBtn" class="btn btn-primary hide-mobile">PDF</button>
         </div>
-      </section>
+      </header>
 
-      <!-- СЛАЙД 3: КАК УСТРОЕНО -->
-      <section class="slide" data-title="Как устроено">
-        <div class="slide-content">
-          <div class="section-head">
-            <span class="section-num">03</span>
-            <span class="section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M12 15c-3.5-.5-6-2.5-7-6M12 15c3.5-.5 6-2.5 7-6M12 9V4"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="8" r="2"/><circle cx="12" cy="3" r="1.5"/></svg>
-            </span>
-            <div class="section-titles">
-              <span class="eyebrow">Просто и по-человечески · Всё уже работает</span>
-              <h2>Семейная книга памяти в телефоне и компьютере</h2>
-            </div>
-          </div>
+      <!-- Боковые стрелки -->
+      <button id="sidePrev" class="side-arrow side-prev" type="button" aria-label="Предыдущий слайд">‹</button>
+      <button id="sideNext" class="side-arrow side-next" type="button" aria-label="Следующий слайд">›</button>
 
-          <div class="section-divider"><span class="section-divider-diamond"></span></div>
+      <!-- 8 СЛАЙДОВ -->
+      <main id="slides" class="slides">
 
-          <div class="story-grid story-grid-3">
-            <div class="card card-spruce">
-              <div class="card-top">
-                <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8M12 12H6V6M12 12h6V6"/><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="20" r="2"/></svg></span>
-                <h3>Живое древо рода</h3>
-              </div>
-              <p>Родители, деды, прадеды и братья выстраиваются в наглядное древо. Видно, где ещё ждут своего имени белые пятна.</p>
-            </div>
-
-            <div class="card card-cinnabar">
-              <div class="card-top">
-                <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-                <h3>Карта пути семьи</h3>
-              </div>
-              <p>На карте России оживают переезды рода: из какой волости приехали, где встретили войну и где родились дети.</p>
-            </div>
-
-            <div class="card card-gold">
-              <div class="card-top">
-                <span class="icon-box icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-                <h3>Голос по одной ссылке</h3>
-              </div>
-              <p>Без пароля и регистрации: отправляете родным ссылку, они нажимают кнопку и рассказывают о детстве. Речь сохраняется и расшифровывается.</p>
-            </div>
-
-            <div class="card">
-              <div class="card-top">
-                <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
-                <h3>Проверенные находки</h3>
-              </div>
-              <p>Каждая архивная зацепка сначала попадает в черновик. В основное древо запись добавляет только живой человек.</p>
-            </div>
-
-            <div class="card">
-              <div class="card-top">
-                <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-                <h3>Защита живых людей</h3>
-              </div>
-              <p>Имена, даты и фото живущих родных закрыты от чужих глаз и посторонних служб. Всё хранится на российских серверах.</p>
-            </div>
-
-            <div class="card">
-              <div class="card-top">
-                <span class="icon-box icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M3 18h18M12 3 3 8h18l-9-5Z"/></svg></span>
-                <h3>Кабинет для музеев</h3>
-              </div>
-              <p>Отдельный режим для краеведов и школ: загрузка старых древ, письма в архивы и передача готовой книги семье.</p>
-            </div>
-          </div>
-
-          <div class="frieze"></div>
-        </div>
-      </section>
-
-      <!-- СЛАЙД 4: ГРАНТЫ И ЦИФРЫ -->
-      <section class="slide slide-warm" data-title="Гранты и цифры">
-        <div class="slide-content">
-          <div class="section-head">
-            <span class="section-num">04</span>
-            <span class="section-icon section-icon-gold" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18M12 3 3 8h18l-9-5Z"/></svg>
-            </span>
-            <div class="section-titles">
-              <span class="eyebrow">Факты и цифры · Источники запуска</span>
-              <h2>Четыре самых реальных гранта и поддержки в России</h2>
-            </div>
-          </div>
-
-          <div class="section-divider"><span class="section-divider-diamond"></span></div>
-
-          <div class="story-grid story-grid-2">
-            <div class="card card-cinnabar">
-              <div class="card-top" style="justify-content:space-between;">
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7h16l-8-4Z"/><path d="M6 10v8M12 10v8M18 10v8M4 20h16"/></svg></span>
-                  <h3>1. Президентский фонд культурных инициатив</h3>
+        <!-- СЛАЙД 1: ПОСТЕР-МАНИФЕСТ -->
+        <section class="slide slide-dark active" data-title="Манифест" data-dark="1">
+          <canvas class="constellation-canvas" data-constellation="1"></canvas>
+          <div class="slide-inner">
+            <div class="hero-layout">
+              <div style="display:flex; flex-direction:column; gap:26px;">
+                <div class="reveal" style="--d:0; display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+                  <span class="brand-seal brand-seal-xl" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="32" cy="32" r="28.5" stroke="currentColor" stroke-opacity="0.34" stroke-width="1.25"/>
+                      <path d="M32 48V24M32 48C27.5 48 23.5 49.8 20.5 52.2M32 48C36.5 48 40.5 49.8 43.5 52.2M32 36C26 35 21.5 31 19 25.5M32 36C38 35 42.5 31 45 25.5M32 27C28 24.5 25.5 21 24 17.5M32 27C36 24.5 38.5 21 40 17.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M32 10.5C34.8 14 35.4 17.8 32 21.5C28.6 17.8 29.2 14 32 10.5Z" fill="#e2c27d"/>
+                      <circle cx="18.2" cy="24" r="2.9" fill="#e2c27d"/><circle cx="45.8" cy="24" r="2.9" fill="#e2c27d"/><circle cx="23.2" cy="16" r="2.7" fill="currentColor"/><circle cx="40.8" cy="16" r="2.7" fill="currentColor"/>
+                    </svg>
+                  </span>
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <span class="eyebrow eyebrow-gold">Партнёрская презентация · Манифест</span>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                      <span class="badge badge-hero-gold">Россия · Родная земля</span>
+                      <span class="badge badge-hero">Работающее приложение</span>
+                      <span class="badge badge-hero">152-ФЗ в РФ</span>
+                    </div>
+                  </div>
                 </div>
-                <span class="badge badge-cinnabar">Высокий шанс</span>
-              </div>
-              <div class="money">700 тыс. - 7 млн ₽ <span style="font-size:14px; color:var(--ink-muted); font-weight:400;">(до 20 млн межрег.)</span></div>
-              <p>Самозанятым напрямую нельзя, но заходим через музей или дружественную НКО. Две волны в год (весна и осень), Указ № 809.</p>
-            </div>
 
-            <div class="card card-featured">
-              <div class="card-top" style="justify-content:space-between;">
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5L21 9.4l-4.5 4.4 1 6.2L12 17l-5.5 3 1-6.2L3 9.4l6.3-.9L12 3Z"/></svg></span>
-                  <h3>2. Фонд Потанина · «Музей без границ»</h3>
+                <h1 class="reveal" style="--d:1;">МОЙ РОД</h1>
+
+                <p class="reveal" style="--d:2; margin:0; font-family:var(--serif); font-size:34px; line-height:1.32; color:#f4e6ca;">
+                  Любовь к Родине начинается не с лозунгов. Она начинается в тот день, когда человек узнаёт имя прадеда, слышит живой голос бабушки и видит на карте деревню, откуда вышла его семья.
+                </p>
+
+                <p class="reveal" style="--d:3; margin:0; font-size:22px; line-height:1.55; color:rgba(246,239,226,0.84); max-width:920px;">
+                  Мы создаём бережный цифровой дом для русской семейной памяти. Приложение уже работает - теперь проекту нужны сильные партнёры в России, чтобы вырастить из него большое народное дело.
+                </p>
+
+                <div class="reveal frieze frieze-light" style="--d:4;"></div>
+              </div>
+
+              <div class="hero-arch reveal" style="--d:2;">
+                <svg viewBox="0 0 360 360" width="320" height="320" fill="none" aria-hidden="true">
+                  <g stroke="#e2c27d" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M180 336 C180 274, 179 224, 180 156"/>
+                    <path d="M180 276 C148 258, 122 226, 102 184"/>
+                    <path d="M180 262 C212 246, 240 218, 258 176"/>
+                    <path d="M180 222 C142 196, 108 170, 76 128"/>
+                    <path d="M180 212 C218 186, 252 160, 284 120"/>
+                    <path d="M180 180 C154 150, 134 118, 124 78"/>
+                    <path d="M180 176 C206 146, 226 114, 236 74"/>
+                    <path d="M180 156 C180 116, 180 82, 180 46"/>
+                    <path d="M180 336 C150 342, 124 350, 100 356"/>
+                    <path d="M180 336 C210 342, 236 350, 260 356"/>
+                  </g>
+                  <g fill="#e2c27d" fill-opacity="0.45" stroke="#fcf6ea" stroke-opacity="0.7" stroke-width="1.2">
+                    <path d="M180 28 L192 44 L180 60 L168 44 Z"/>
+                    <path d="M124 62 L135 76 L124 90 L113 76 Z"/>
+                    <path d="M236 58 L247 72 L236 86 L225 72 Z"/>
+                    <path d="M76 112 L87 126 L76 140 L65 126 Z"/>
+                    <path d="M284 104 L295 118 L284 132 L273 118 Z"/>
+                    <path d="M102 168 L113 182 L102 196 L91 182 Z"/>
+                    <path d="M258 160 L269 174 L258 188 L247 174 Z"/>
+                  </g>
+                </svg>
+
+                <div style="width:100%; display:flex; flex-direction:column; gap:16px; border-top:1.5px solid rgba(226,194,125,0.34); padding-top:24px;">
+                  <div><div style="font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-light); font-weight:700;">01 · Корни</div><div style="font-family:var(--serif); font-size:22px; color:#fcf6ea;">Знать свой род и точку силы на карте</div></div>
+                  <div><div style="font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-light); font-weight:700;">02 · Голоса</div><div style="font-family:var(--serif); font-size:22px; color:#fcf6ea;">Успеть записать старших, пока они рядом</div></div>
+                  <div><div style="font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-light); font-weight:700;">03 · Правда</div><div style="font-family:var(--serif); font-size:22px; color:#fcf6ea;">Каждый факт проверен архивом</div></div>
                 </div>
-                <span class="badge badge-spruce">Музейный трек</span>
               </div>
-              <div class="money">до 7 - 10 млн ₽ <span style="font-size:14px; color:var(--ink-muted); font-weight:400;">· 18 - 24 мес.</span></div>
-              <p>Только музеи и профильные НКО (ООО и ИП запрещены). Мы заходим как команда самозанятых подрядчиков и кураторов.</p>
             </div>
+          </div>
+        </section>
 
-            <div class="card card-gold">
-              <div class="card-top" style="justify-content:space-between;">
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <span class="icon-box icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3.5"/></svg></span>
-                  <h3>3. Облачные гранты РФ</h3>
-                </div>
-                <span class="badge badge-gold">Без ООО</span>
+        <!-- СЛАЙД 2: ЖУРНАЛЬНЫЙ РАЗВОРОТ 42 / 58 -->
+        <section class="slide slide-warm pattern-bg" data-title="Зачем это">
+          <div class="slide-inner">
+            <div class="section-head reveal" style="--d:0;">
+              <span class="section-num">02</span>
+              <span class="section-icon section-icon-cinnabar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-6.2A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9Z"/></svg>
+              </span>
+              <div>
+                <div class="eyebrow">Почему это болит и почему это важно</div>
+                <h2>Нельзя любить землю, не зная, кто по ней ходил до тебя</h2>
               </div>
-              <div class="money">400 тыс. - 2 млн ₽ <span style="font-size:14px; color:var(--ink-muted); font-weight:400;">· облачные ресурсы</span></div>
-              <p>Российские облачные платформы покрывают серверы и распознавание речи на первый год, усиливая нашу заявку как софинансирование.</p>
             </div>
 
-            <div class="card card-spruce">
-              <div class="card-top" style="justify-content:space-between;">
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.8 8.5 4.2 4.2 0 0 0 6.5 19Z"/></svg></span>
-                  <h3>4. Частные спонсоры и пилоты</h3>
-                </div>
-                <span class="badge badge-spruce">Быстрый старт</span>
-              </div>
-              <div class="money">300 тыс. - 1.5 млн ₽</div>
-              <p>Центры родословной, землячества и меценаты краёв. Прямой договор с самозанятыми под первый пилотный проект.</p>
-            </div>
-          </div>
+            <div class="section-divider reveal" style="--d:1;"><span class="diamond"></span></div>
 
-          <div class="callout callout-gold"><strong>Честная схема для самозанятых:</strong> нам не нужно открывать ООО заранее. Заявителем гранта выступает музей или дружественная НКО, а мы получаем оплату по договору услуг (налог 6% и чек).</div>
-        </div>
-      </section>
-
-      <!-- СЛАЙД 5: СМЕТА -->
-      <section class="slide" data-title="Смета">
-        <div class="slide-content">
-          <div class="section-head">
-            <span class="section-num">05</span>
-            <span class="section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>
-            </span>
-            <div class="section-titles">
-              <span class="eyebrow">Факты и цифры · Бюджет на 12 месяцев</span>
-              <h2>Прозрачная смета под выбранный масштаб</h2>
-            </div>
-          </div>
-
-          <div class="section-divider"><span class="section-divider-diamond"></span></div>
-
-          <div class="budget-switch" id="budgetControls">
-            <button class="btn budget-btn" data-plan="pilot">Малый запуск · 1.5 млн ₽</button>
-            <button class="btn btn-primary budget-btn" data-plan="pfki">Культурный грант · 3.5 млн ₽</button>
-            <button class="btn budget-btn" data-plan="potanin">С музеем · 6.5 млн ₽</button>
-          </div>
-
-          <div id="budgetSummary" class="budget-kpis"></div>
-          <div id="budgetBars" class="bars"></div>
-          <div id="budgetNote" class="callout"></div>
-        </div>
-      </section>
-
-      <!-- СЛАЙД 6: ЭКОНОМИКА -->
-      <section class="slide slide-warm" data-title="Экономика">
-        <div class="slide-content">
-          <div class="section-head">
-            <span class="section-num">06</span>
-            <span class="section-icon section-icon-cinnabar" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-            </span>
-            <div class="section-titles">
-              <span class="eyebrow">Факты и цифры · Устойчивость</span>
-              <h2>Как проект живёт и растёт после окончания гранта</h2>
-            </div>
-          </div>
-
-          <div class="section-divider"><span class="section-divider-diamond"></span></div>
-
-          <div class="story-grid story-grid-4">
-            <div class="card card-spruce">
-              <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-6.2A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9Z"/></svg></span>
-              <div class="fact-num">0 ₽</div>
-              <h3>База для семьи</h3>
-              <p>Древо, приглашение родных и запись голосов - бесплатно. Массовая польза и охват по всей стране.</p>
-            </div>
-
-            <div class="card card-cinnabar">
-              <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg></span>
-              <div class="fact-num">1 990 - 14 900 ₽</div>
-              <h3>Пакеты поиска</h3>
-              <p>Официальные запросы в ЗАГС и архивы, разбор ветки рода и сводная книга-исследование по двум линиям.</p>
-            </div>
-
-            <div class="card card-gold">
-              <span class="icon-box icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
-              <div class="fact-num">Подписка</div>
-              <h3>Мастерская профи</h3>
-              <p>Кабинет для частных специалистов по родословной: ведение дел и красивая передача результата семье.</p>
-            </div>
-
-            <div class="card card-spruce">
-              <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M12 10v8M19 10v8M3 20h18M12 3 3 8h18l-9-5Z"/></svg></span>
-              <div class="fact-num">Договоры</div>
-              <h3>Музеи и города</h3>
-              <p>Народные книги памяти для краёв, заводов, школ и памятные проекты к 9 Мая и 8 июля.</p>
-            </div>
-          </div>
-
-          <div class="sub-divider"><span class="sub-divider-label">Финансовая чистота</span></div>
-
-          <div class="callout"><strong>Строгое разделение потоков:</strong> грант идёт строго по смете на оплату самозанятых подрядчиков (налог 6%), российские серверы и бесплатную работу с семьями и музеями. Юрлицо для доли и коммерции открываем только после устойчивых продаж или победы.</div>
-        </div>
-      </section>
-
-      <!-- СЛАЙД 7: КОМАНДА И ПАРТНЁРСТВО -->
-      <section class="slide" data-title="Партнёрство">
-        <div class="slide-content">
-          <div class="section-head">
-            <span class="section-num">07</span>
-            <span class="section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
-            </span>
-            <div class="section-titles">
-              <span class="eyebrow">Команда и роли</span>
-              <h2>Как складывается сильное партнёрство</h2>
-            </div>
-          </div>
-
-          <div class="section-divider"><span class="section-divider-diamond"></span></div>
-
-          <div class="story-grid story-grid-2">
-            <div class="card card-featured">
-              <div class="card-top">
-                <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-6.2A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9Z"/></svg></span>
+            <div class="editorial-split">
+              <div class="big-quote-box reveal" style="--d:2;">
                 <div>
-                  <span class="badge badge-cinnabar" style="margin-bottom:4px;">Душа проекта · Очно в России</span>
-                  <h3>Партнёр в России · Лицо и развитие</h3>
+                  <div class="big-quote-mark">«</div>
+                  <p class="big-quote-text">Когда в семье помнят имя прадеда, его деревню, ремесло и дорогу с войны - страна перестаёт быть точкой на карте. Она становится родным домом.</p>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                  <div class="frieze frieze-light"></div>
+                  <div style="font-size:18px; color:var(--gold-light); font-weight:600;">Настоящий патриотизм вырастает из семьи и памяти места</div>
                 </div>
               </div>
-              <ul>
-                <li><strong>Душа и живой голос проекта</strong> в музеях, фондах и перед людьми.</li>
-                <li>Грантовая работа (ПФКИ, Фонд Потанина) и понятная отчётность.</li>
-                <li>Выход на музей, библиотеку или НКО-партнёра для подачи гранта.</li>
-                <li>Работа с первыми семьями, живые встречи и развитие сообщества.</li>
-              </ul>
+
+              <div class="story-rows">
+                <div class="story-row reveal" style="--d:3; border-left-color:var(--cinnabar);">
+                  <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span>
+                  <div>
+                    <h3 style="margin-bottom:6px;">Уходит живой голос эпохи</h3>
+                    <p style="margin:0; font-size:21px; line-height:1.45; color:var(--ink-muted);">С каждым годом меньше тех, кто помнит послевоенные дворы, исчезнувшие сёла и семейные песни. Не запишем сегодня - завтра не у кого спросить.</p>
+                  </div>
+                </div>
+
+                <div class="story-row reveal" style="--d:4; border-left-color:var(--spruce);">
+                  <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                  <div>
+                    <h3 style="margin-bottom:6px;">Память должна жить дома, в России</h3>
+                    <p style="margin:0; font-size:21px; line-height:1.45; color:var(--ink-muted);">Иностранные сайты поиска родни закрываются для России. Отдавать личные снимки, письма и имена русских семей на чужие серверы неправильно.</p>
+                  </div>
+                </div>
+
+                <div class="story-row reveal" style="--d:5; border-left-color:var(--gold);">
+                  <span class="icon-box icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H2V5Z"/><path d="M22 5h-7a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h8V5Z"/></svg></span>
+                  <div>
+                    <h3 style="margin-bottom:6px;">Честность вместо выдуманных предков</h3>
+                    <p style="margin:0; font-size:21px; line-height:1.45; color:var(--ink-muted);">Обычные программы часто фантазируют ради красивого дерева. Мы честно показываем пробелы и опираемся только на подтверждённые источники.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- СЛАЙД 3: СПЛИТ С МАКЕТОМ ТЕЛЕФОНА -->
+        <section class="slide pattern-bg" data-title="Как устроено">
+          <div class="slide-inner">
+            <div class="section-head reveal" style="--d:0;">
+              <span class="section-num">03</span>
+              <span class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M12 15c-3.5-.5-6-2.5-7-6M12 15c3.5-.5 6-2.5 7-6M12 9V4"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="8" r="2"/><circle cx="12" cy="3" r="1.5"/></svg>
+              </span>
+              <div>
+                <div class="eyebrow">Просто и по-человечески · Приложение уже работает</div>
+                <h2>Семейная книга памяти прямо в телефоне</h2>
+              </div>
             </div>
 
-            <div class="card card-spruce">
-              <div class="card-top">
-                <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+            <div class="section-divider reveal" style="--d:1;"><span class="diamond"></span></div>
+
+            <div class="phone-split">
+              <!-- Макет смартфона -->
+              <div class="phone-frame reveal" style="--d:2;">
+                <div class="phone-screen">
+                  <div class="phone-notch"></div>
+                  <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid var(--rule);">
+                    <div style="font-family:var(--serif); font-size:18px; font-weight:700; color:var(--spruce);">МОЙ РОД</div>
+                    <span class="badge badge-spruce" style="font-size:12px; padding:4px 10px;">Семья Соколовых</span>
+                  </div>
+
+                  <!-- Мини-древо -->
+                  <div style="background:var(--paper); border:1px solid var(--rule); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+                    <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--cinnabar);">Древо поколений</div>
+                    <div style="display:flex; justify-content:center; gap:14px;">
+                      <div style="padding:10px 14px; border-radius:12px; background:var(--linen-deep); border:1.5px solid var(--spruce); text-align:center; flex:1;">
+                        <div style="font-family:var(--serif); font-weight:700; font-size:15px; color:var(--spruce);">Иван Петрович</div>
+                        <div style="font-size:12px; color:var(--ink-muted);">1904 - 1978 · Вятка</div>
+                      </div>
+                      <div style="padding:10px 14px; border-radius:12px; background:var(--linen-deep); border:1.5px solid var(--gold); text-align:center; flex:1;">
+                        <div style="font-family:var(--serif); font-weight:700; font-size:15px; color:var(--spruce);">Анна Фёдоровна</div>
+                        <div style="font-size:12px; color:var(--ink-muted);">1909 - 1991 · Пермь</div>
+                      </div>
+                    </div>
+                    <div style="width:2px; height:16px; background:var(--gold); margin:-6px auto;"></div>
+                    <div style="padding:10px 14px; border-radius:12px; background:var(--spruce); color:#fcf6ea; text-align:center;">
+                      <div style="font-family:var(--serif); font-weight:700; font-size:15px;">Николай Иванович</div>
+                      <div style="font-size:12px; color:var(--gold-light);">Подтверждено архивом</div>
+                    </div>
+                  </div>
+
+                  <!-- Карточка записи голоса -->
+                  <div style="background:linear-gradient(135deg, var(--spruce) 0%, var(--spruce-dark) 100%); border-radius:20px; padding:18px; color:#fcf6ea; display:flex; flex-direction:column; gap:12px;">
+                    <div style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold-light); font-weight:700;">Вопрос дня для бабушки</div>
+                    <div style="font-family:var(--serif); font-size:17px; line-height:1.3;">«Какой был ваш дом в детстве и какая песня звучала за столом?»</div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.1); border-radius:999px; padding:10px 16px;">
+                      <span style="font-size:14px; font-weight:700; color:#fff;">Идёт запись голоса</span>
+                      <span class="wave-bars" aria-hidden="true">
+                        <span class="wave-bar" style="animation-delay:0s;"></span>
+                        <span class="wave-bar" style="animation-delay:0.2s;"></span>
+                        <span class="wave-bar" style="animation-delay:0.4s;"></span>
+                        <span class="wave-bar" style="animation-delay:0.15s;"></span>
+                        <span class="wave-bar" style="animation-delay:0.35s;"></span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4 крупные карточки 2x2 -->
+              <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:24px;">
+                <div class="card card-spruce reveal" style="--d:3;">
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+                    <h3>Древо и карта земли</h3>
+                  </div>
+                  <p>Живой путь семьи по карте России: откуда приехали, где жили, куда переезжали поколения.</p>
+                </div>
+
+                <div class="card card-cinnabar reveal" style="--d:4;">
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+                    <h3>Голос по одной ссылке</h3>
+                  </div>
+                  <p>Без пароля и регистрации: родные открывают ссылку, нажимают кнопку, и рассказ сохраняется с расшифровкой.</p>
+                </div>
+
+                <div class="card card-gold reveal" style="--d:5;">
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <span class="icon-box icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
+                    <h3>Только проверенные факты</h3>
+                  </div>
+                  <p>Любая архивная зацепка сначала попадает в черновик. В основное древо запись добавляет только человек.</p>
+                </div>
+
+                <div class="card card-spruce reveal" style="--d:6;">
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M12 10v8M19 10v8M3 20h18M12 3 3 8h18l-9-5Z"/></svg></span>
+                    <h3>Защита живых и музеи</h3>
+                  </div>
+                  <p>Данные живущих родных надёжно закрыты по 152-ФЗ. Готов отдельный рабочий кабинет для музеев и краеведов.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- СЛАЙД 4: ГРАНТЫ И ПОДДЕРЖКА -->
+        <section class="slide slide-warm pattern-bg" data-title="Гранты РФ">
+          <div class="slide-inner">
+            <div class="section-head reveal" style="--d:0;">
+              <span class="section-num">04</span>
+              <span class="section-icon section-icon-gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18M12 3 3 8h18l-9-5Z"/></svg>
+              </span>
+              <div>
+                <div class="eyebrow">Факты и цифры · Источники запуска</div>
+                <h2>Четыре самых реальных гранта и поддержки в России</h2>
+              </div>
+            </div>
+
+            <div class="section-divider reveal" style="--d:1;"><span class="diamond"></span></div>
+
+            <div class="grants-grid">
+              <div class="card card-cinnabar reveal" style="--d:2;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7h16l-8-4Z"/><path d="M6 10v8M12 10v8M18 10v8M4 20h16"/></svg></span>
+                    <h3>1. Президентский фонд культурных инициатив</h3>
+                  </div>
+                  <span class="badge badge-cinnabar">Высокий шанс</span>
+                </div>
+                <div class="money-big">до <span data-count="7">7</span> млн ₽ <span style="font-size:18px; color:var(--ink-muted); font-weight:400;">(до 20 млн межрег.)</span></div>
+                <p>Самозанятым напрямую нельзя, но заходим через музей или дружественную НКО. Две волны в год (весна и осень), Указ № 809.</p>
+              </div>
+
+              <div class="card card-featured reveal" style="--d:3;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5L21 9.4l-4.5 4.4 1 6.2L12 17l-5.5 3 1-6.2L3 9.4l6.3-.9L12 3Z"/></svg></span>
+                    <h3>2. Фонд Потанина · «Музей без границ»</h3>
+                  </div>
+                  <span class="badge badge-spruce">Музейный трек</span>
+                </div>
+                <div class="money-big">до <span data-count="10">10</span> млн ₽ <span style="font-size:18px; color:var(--ink-muted); font-weight:400;">· 18 - 24 мес.</span></div>
+                <p>Только музеи и профильные НКО (ООО и ИП запрещены). Мы заходим как команда самозанятых подрядчиков и кураторов.</p>
+              </div>
+
+              <div class="card card-gold reveal" style="--d:4;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <span class="icon-box icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.8 8.5 4.2 4.2 0 0 0 6.5 19Z"/></svg></span>
+                    <h3>3. Облачные гранты РФ</h3>
+                  </div>
+                  <span class="badge badge-gold">Без ООО</span>
+                </div>
+                <div class="money-big">до <span data-count="2">2</span> млн ₽ <span style="font-size:18px; color:var(--ink-muted); font-weight:400;">· серверы и речь</span></div>
+                <p>Российские облачные платформы покрывают серверы и распознавание речи на первый год и усиливают нашу заявку как софинансирование.</p>
+              </div>
+
+              <div class="card card-spruce reveal" style="--d:5;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3.5"/></svg></span>
+                    <h3>4. Частные спонсоры и пилоты</h3>
+                  </div>
+                  <span class="badge badge-spruce">Быстрый старт</span>
+                </div>
+                <div class="money-big">до <span data-count="1.5" data-decimals="1">1.5</span> млн ₽</div>
+                <p>Центры родословной, землячества и меценаты краёв. Прямой договор с самозанятыми под первый пилотный проект.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-gold reveal" style="--d:6;">
+              <strong>Честная схема для самозанятых:</strong> открывать ООО заранее не нужно. Заявителем гранта выступает музей или дружественная НКО, а команда получает оплату по договору услуг (налог 6% и чек).
+            </div>
+          </div>
+        </section>
+
+        <!-- СЛАЙД 5: ИНТЕРАКТИВНАЯ СМЕТА -->
+        <section class="slide pattern-bg" data-title="Смета">
+          <div class="slide-inner">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;" class="reveal" style="--d:0;">
+              <div class="section-head">
+                <span class="section-num">05</span>
+                <span class="section-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>
+                </span>
                 <div>
-                  <span class="badge badge-spruce" style="margin-bottom:4px;">Удалённо · Вьетнам</span>
-                  <h3>Антон · Технический специалист и ко-фаундер</h3>
+                  <div class="eyebrow">Факты и цифры · Бюджет на 12 месяцев</div>
+                  <h2>Прозрачная смета под выбранный масштаб</h2>
                 </div>
               </div>
-              <ul>
-                <li>Сервис уже собран и проверен (177 серверных и 55 экранных проверок).</li>
-                <li>Перенос на российские серверы, распознавание речи и старых бумаг.</li>
-                <li>Доработки под музей, школу или грантовую заявку.</li>
-                <li>Техническое описание, расчёт сметы разработки и живой показ.</li>
-              </ul>
+
+              <div style="display:flex; gap:12px; flex-wrap:wrap;" id="budgetControls">
+                <button class="btn budget-btn" data-plan="pilot">Малый запуск · 1.5 млн ₽</button>
+                <button class="btn btn-primary budget-btn" data-plan="pfki">Культурный грант · 3.5 млн ₽</button>
+                <button class="btn budget-btn" data-plan="potanin">С музеем · 6.5 млн ₽</button>
+              </div>
+            </div>
+
+            <div class="section-divider reveal" style="--d:1;"><span class="diamond"></span></div>
+
+            <div class="budget-layout">
+              <div id="budgetKpis" class="budget-kpis-col reveal" style="--d:2;"></div>
+              <div class="bars-box reveal" style="--d:3;">
+                <div id="budgetBars" style="display:flex; flex-direction:column; gap:22px;"></div>
+                <div id="budgetNote" class="callout" style="margin-top:auto;"></div>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div class="sub-divider"><span class="sub-divider-label">Три честных варианта для самозанятых</span></div>
+        <!-- СЛАЙД 6: БОЛЬШИЕ ЦИФРЫ УСТОЙЧИВОСТИ -->
+        <section class="slide slide-warm pattern-bg" data-title="Экономика">
+          <div class="slide-inner">
+            <div class="section-head reveal" style="--d:0;">
+              <span class="section-num">06</span>
+              <span class="section-icon section-icon-cinnabar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+              </span>
+              <div>
+                <div class="eyebrow">Факты и цифры · Устойчивость после гранта</div>
+                <h2>Как проект живёт и растёт самостоятельно</h2>
+              </div>
+            </div>
 
-          <div class="story-grid story-grid-3">
-            <div class="card card-gold">
-              <span class="step-label">Вариант 1 · Бережно</span>
-              <h3>Оплата + меморандум 5 - 10%</h3>
-              <p>Оплата по договору самозанятой (6%) из гранта и договорённая доля после первых продаж или открытия ООО.</p>
+            <div class="section-divider reveal" style="--d:1;"><span class="diamond"></span></div>
+
+            <div class="editorial-cols reveal" style="--d:2;">
+              <div class="ed-col">
+                <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-6.2A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9Z"/></svg></span>
+                <div class="ed-big">0 ₽</div>
+                <h3>База для семьи</h3>
+                <p style="margin:0; font-size:20px; line-height:1.48; color:var(--ink-muted);">Древо, приглашение родных и запись голосов - бесплатно. Массовая польза и охват по всей стране.</p>
+              </div>
+
+              <div class="ed-col">
+                <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg></span>
+                <div class="ed-big" style="color:var(--cinnabar); font-size:38px;">1 990 - 14 900 ₽</div>
+                <h3>Пакеты поиска</h3>
+                <p style="margin:0; font-size:20px; line-height:1.48; color:var(--ink-muted);">Официальные запросы в ЗАГС и архивы, разбор ветки рода и сводная книга-исследование по двум линиям.</p>
+              </div>
+
+              <div class="ed-col">
+                <span class="icon-box icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+                <div class="ed-big" style="color:#8c651f; font-size:38px;">Подписка</div>
+                <h3>Мастерская профи</h3>
+                <p style="margin:0; font-size:20px; line-height:1.48; color:var(--ink-muted);">Рабочий кабинет для частных специалистов по родословной: ведение дел и красивая передача книги семье.</p>
+              </div>
+
+              <div class="ed-col">
+                <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M12 10v8M19 10v8M3 20h18M12 3 3 8h18l-9-5Z"/></svg></span>
+                <div class="ed-big" style="font-size:38px;">Договоры</div>
+                <h3>Музеи и города</h3>
+                <p style="margin:0; font-size:20px; line-height:1.48; color:var(--ink-muted);">Народные книги памяти для краёв, заводов, школьных музеев и памятные проекты к 9 Мая и 8 июля.</p>
+              </div>
             </div>
-            <div class="card card-cinnabar">
-              <span class="step-label">Вариант 2 · Вдолгую</span>
-              <h3>Партнёр · 15 - 25%</h3>
-              <p>Роль руководителя в России, постепенное закрепление доли при открытии юрлица и доход с грантов и выручки.</p>
-            </div>
-            <div class="card card-spruce">
-              <span class="step-label">Вариант 3 · Разово</span>
-              <h3>Оплата за заявку</h3>
-              <p>Фиксированная сумма за помощь в упаковке и подаче конкретной заявки, без долгих обязательств.</p>
+
+            <div class="callout reveal" style="--d:3;">
+              <strong>Строгое разделение потоков:</strong> грант идёт строго по смете на оплату самозанятых подрядчиков (налог 6%), российские серверы и бесплатную работу с семьями и музеями. Юрлицо для доли и коммерции открываем только после устойчивых продаж или победы.
             </div>
           </div>
+        </section>
+
+        <!-- СЛАЙД 7: КОНТРАСТНОЕ ПАРТНЁРСТВО -->
+        <section class="slide pattern-bg" data-title="Партнёрство">
+          <div class="slide-inner">
+            <div class="section-head reveal" style="--d:0;">
+              <span class="section-num">07</span>
+              <span class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+              </span>
+              <div>
+                <div class="eyebrow">Команда и роли</div>
+                <h2>Как складывается сильное партнёрство</h2>
+              </div>
+            </div>
+
+            <div class="partner-top">
+              <div class="card card-featured reveal" style="--d:1;">
+                <div style="display:flex; align-items:center; gap:16px;">
+                  <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-6.2A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9Z"/></svg></span>
+                  <div>
+                    <span class="badge badge-cinnabar" style="margin-bottom:6px;">Душа проекта · Очно в России</span>
+                    <h3>Партнёр в России · Лицо и развитие</h3>
+                  </div>
+                </div>
+                <ul>
+                  <li><strong>Душа и живой голос проекта</strong> в музеях, фондах и перед людьми.</li>
+                  <li>Грантовая работа (ПФКИ, Фонд Потанина) и понятная отчётность.</li>
+                  <li>Выход на музей, библиотеку или НКО-партнёра для подачи гранта.</li>
+                  <li>Работа с первыми семьями, живые встречи и развитие сообщества.</li>
+                </ul>
+              </div>
+
+              <div class="card card-spruce-dark reveal" style="--d:2;">
+                <div style="display:flex; align-items:center; gap:16px;">
+                  <span class="icon-box" style="background:rgba(226,194,125,0.20); border:1.5px solid rgba(226,194,125,0.55); color:var(--gold-light);" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+                  <div>
+                    <span class="badge badge-hero-gold" style="margin-bottom:6px;">Удалённо · Вьетнам</span>
+                    <h3>Антон · Технический специалист и ко-фаундер</h3>
+                  </div>
+                </div>
+                <ul>
+                  <li>Сервис уже собран и проверен (177 серверных и 55 экранных проверок).</li>
+                  <li>Перенос на российские серверы, распознавание речи и старых бумаг.</li>
+                  <li>Доработки под музей, школу или грантовую заявку.</li>
+                  <li>Техническое описание, расчёт сметы разработки и живой показ.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="sub-divider reveal" style="--d:3;"><span class="sub-divider-label">Три честных варианта для самозанятых</span></div>
+
+            <div class="partner-bottom">
+              <div class="card card-gold reveal" style="--d:4; padding:22px 26px;">
+                <div style="font-family:var(--serif); font-size:14px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--cinnabar);">Вариант 1 · Бережно</div>
+                <h3>Оплата + меморандум 5 - 10%</h3>
+                <p style="font-size:18px;">Оплата по договору самозанятого (6%) из гранта и договорённая доля после первых продаж или открытия ООО.</p>
+              </div>
+              <div class="card card-cinnabar reveal" style="--d:5; padding:22px 26px;">
+                <div style="font-family:var(--serif); font-size:14px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--cinnabar);">Вариант 2 · Вдолгую</div>
+                <h3>Партнёр · 15 - 25%</h3>
+                <p style="font-size:18px;">Роль руководителя в России, постепенное закрепление доли при открытии юрлица и доход с грантов и выручки.</p>
+              </div>
+              <div class="card card-spruce reveal" style="--d:6; padding:22px 26px;">
+                <div style="font-family:var(--serif); font-size:14px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--spruce);">Вариант 3 · Разово</div>
+                <h3>Оплата за заявку</h3>
+                <p style="font-size:18px;">Фиксированная сумма за помощь в упаковке и подаче конкретной заявки, без долгих обязательств.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- СЛАЙД 8: КИНЕМАТОГРАФИЧНЫЙ ФИНАЛ -->
+        <section class="slide slide-dark" data-title="В путь" data-dark="1">
+          <canvas class="constellation-canvas" data-constellation="2"></canvas>
+          <div class="slide-inner">
+            <div class="section-head reveal" style="--d:0;">
+              <span class="section-num section-num-light">08</span>
+              <span class="section-icon section-icon-light" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+              </span>
+              <div>
+                <div class="eyebrow eyebrow-gold">Первые 30 дней</div>
+                <h2 style="color:#fcf6ea;">С чего можно начать уже на этой неделе</h2>
+              </div>
+            </div>
+
+            <div class="section-divider section-divider-light reveal" style="--d:1;"><span class="diamond"></span></div>
+
+            <div class="timeline-row">
+              <div class="week-box reveal" style="--d:2;">
+                <span class="week-dot">01</span>
+                <div style="font-family:var(--serif); font-size:26px; font-weight:700; color:#fcf6ea;">Разговор и фокус</div>
+                <p style="margin:0; font-size:19px; line-height:1.48; color:rgba(246,239,226,0.86);">Выбираем первый фонд, край для запуска и удобный формат совместного участия.</p>
+              </div>
+              <div class="week-box reveal" style="--d:3;">
+                <span class="week-dot">02</span>
+                <div style="font-family:var(--serif); font-size:26px; font-weight:700; color:#fcf6ea;">Живой показ в РФ</div>
+                <p style="margin:0; font-size:19px; line-height:1.48; color:rgba(246,239,226,0.86);">Подаём заявку на российское облако, открываем стенд и снимаем ролик на 90 секунд.</p>
+              </div>
+              <div class="week-box reveal" style="--d:4;">
+                <span class="week-dot">03</span>
+                <div style="font-family:var(--serif); font-size:26px; font-weight:700; color:#fcf6ea;">Живые союзники</div>
+                <p style="margin:0; font-size:19px; line-height:1.48; color:rgba(246,239,226,0.86);">Письма в 5 - 10 музеев, библиотек и центров родословной с предложением пилота.</p>
+              </div>
+              <div class="week-box reveal" style="--d:5;">
+                <span class="week-dot">04</span>
+                <div style="font-family:var(--serif); font-size:26px; font-weight:700; color:#fcf6ea;">Готовая заявка</div>
+                <p style="margin:0; font-size:19px; line-height:1.48; color:rgba(246,239,226,0.86);">Описание, календарь, смета, письма поддержки и защита данных к открытию волны.</p>
+              </div>
+            </div>
+
+            <div class="cta-box reveal" style="--d:6;">
+              <div style="max-width:1100px;">
+                <div style="font-family:var(--serif); font-size:36px; font-weight:700; color:#fcf6ea; margin-bottom:8px;">Открыты к диалогу и совместному запуску</div>
+                <div style="font-size:21px; color:rgba(246,239,226,0.88); line-height:1.48;">Буду рад обсудить потенциал проекта, услышать взгляд со стороны и понять, в каком формате может быть интересно поучаствовать именно вам.</div>
+              </div>
+              <a class="contact-btn" href="mailto:baronantonov@gmail.com">Написать Антону</a>
+            </div>
+
+            <div class="frieze frieze-light reveal" style="--d:6;"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Нижняя панель -->
+      <footer id="bottombar" class="bottombar on-dark">
+        <button id="prevBtn" class="btn btn-nav">← Назад</button>
+        <div class="progress-center">
+          <div class="progress-track"><div id="progressFill" class="progress-fill" style="width:12.5%;"></div></div>
+          <span id="counter" class="counter">1 из 8</span>
         </div>
-      </section>
-
-      <!-- СЛАЙД 8: ПЕРВЫЕ 30 ДНЕЙ -->
-      <section class="slide slide-hero" data-title="В путь">
-        <svg class="hero-tree-bg" viewBox="0 0 420 420" fill="none" aria-hidden="true">
-          <g stroke="#dfbe78" stroke-width="1.6" stroke-linecap="round">
-            <path d="M210 392 C210 322, 208 265, 210 188"/><path d="M210 322 C174 304, 144 268, 122 222"/><path d="M210 306 C246 288, 278 256, 300 210"/>
-          </g>
-          <circle cx="210" cy="204" r="168" stroke="#dfbe78" stroke-dasharray="6 8" stroke-width="1" stroke-opacity="0.4"/>
-        </svg>
-
-        <div class="slide-content">
-          <div class="section-head">
-            <span class="section-num section-num-light">08</span>
-            <span class="section-icon section-icon-light" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
-            </span>
-            <div class="section-titles">
-              <span class="eyebrow eyebrow-gold">Первые 30 дней</span>
-              <h2 style="color:#fcf6ea;">С чего можно начать уже на этой неделе</h2>
-            </div>
-          </div>
-
-          <div class="section-divider section-divider-light"><span class="section-divider-diamond"></span></div>
-
-          <div class="story-grid story-grid-4">
-            <div class="week-card">
-              <div class="week-num">01</div>
-              <div style="font-family:var(--serif); font-size:20px; color:#fcf6ea; font-weight:700;">Разговор по душам</div>
-              <p style="margin:0; font-size:14.5px; color:rgba(246,239,226,0.86); line-height:1.48;">Выбираем первый фонд, край для запуска и удобный формат участия.</p>
-            </div>
-            <div class="week-card">
-              <div class="week-num">02</div>
-              <div style="font-family:var(--serif); font-size:20px; color:#fcf6ea; font-weight:700;">Живой показ в РФ</div>
-              <p style="margin:0; font-size:14.5px; color:rgba(246,239,226,0.86); line-height:1.48;">Заявка на российское облако, открытый стенд и ролик на полторы минуты.</p>
-            </div>
-            <div class="week-card">
-              <div class="week-num">03</div>
-              <div style="font-family:var(--serif); font-size:20px; color:#fcf6ea; font-weight:700;">Живые союзники</div>
-              <p style="margin:0; font-size:14.5px; color:rgba(246,239,226,0.86); line-height:1.48;">Письма в 5 - 10 музеев, библиотек и центров родословной с предложением пилота.</p>
-            </div>
-            <div class="week-card">
-              <div class="week-num">04</div>
-              <div style="font-family:var(--serif); font-size:20px; color:#fcf6ea; font-weight:700;">Готовая заявка</div>
-              <p style="margin:0; font-size:14.5px; color:rgba(246,239,226,0.86); line-height:1.48;">Описание, календарь, смета, письма поддержки и защита данных к открытию волны.</p>
-            </div>
-          </div>
-
-          <div class="cta-dark">
-            <div style="max-width:680px;">
-              <div style="font-family:var(--serif); font-size:26px; font-weight:700; color:#fcf6ea; margin-bottom:6px;">Открыты к диалогу и совместному запуску</div>
-              <div style="font-size:15.5px; color:rgba(246,239,226,0.88); line-height:1.5;">Буду рад обсудить потенциал проекта, услышать взгляд со стороны и понять, в каком формате может быть интересно поучаствовать именно вам.</div>
-            </div>
-            <a class="contact-btn" href="mailto:baronantonov@gmail.com">Написать Антону</a>
-          </div>
-
-          <div class="frieze frieze-light"></div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="bottombar">
-      <button id="prevBtn" class="btn btn-nav">← Назад</button>
-      <div class="progress-wrap" aria-hidden="true"><div id="progressFill" class="progress-fill" style="width:12.5%;"></div></div>
-      <span id="counter" class="counter">1 из 8</span>
-      <button id="nextBtn" class="btn btn-nav btn-primary">Далее →</button>
-    </footer>
+        <button id="nextBtn" class="btn btn-nav btn-primary">Далее →</button>
+      </footer>
+    </div>
   </div>
 
   <script>
@@ -1288,10 +1594,10 @@
         grantSub: 'спонсор или малый грант', cofinSub: 'готовое приложение и облако',
         note: 'Подойдёт для первого спонсора (центр родословной или меценат края): 150 семейных архивов и один музей за 6 месяцев.',
         rows: [
-          { label: 'Доработка приложения и российские серверы', pct: 40, rub: '600 000 ₽', color: '#143b33' },
-          { label: 'Руководитель проекта и встречи в России', pct: 24, rub: '360 000 ₽', color: '#b93a2b' },
+          { label: 'Доработка приложения и российские серверы', pct: 40, rub: '600 000 ₽', color: '#133931' },
+          { label: 'Руководитель проекта и встречи в России', pct: 24, rub: '360 000 ₽', color: '#b83929' },
           { label: 'Хранение, чтение бумаг и расшифровка речи', pct: 16, rub: '240 000 ₽', color: '#b88a35' },
-          { label: 'Приглашение семей и рассказ о проекте', pct: 12, rub: '180 000 ₽', color: '#2f6f60' },
+          { label: 'Приглашение семей и рассказ о проекте', pct: 12, rub: '180 000 ₽', color: '#2b6d5d' },
           { label: 'Юридическое оформление и защита данных', pct: 8, rub: '120 000 ₽', color: '#8e6c2a' }
         ]
       },
@@ -1300,9 +1606,9 @@
         grantSub: 'запрос в Президентский фонд', cofinSub: 'готовый код и облачный грант',
         note: 'Удобный масштаб для первой заявки в Президентский фонд: готовый рабочий продукт усиливает доверие экспертов. Цель - более 1 000 семейных историй.',
         rows: [
-          { label: 'Развитие платформы и проверка архивных находок', pct: 36, rub: '1 260 000 ₽', color: '#143b33' },
-          { label: 'Руководитель в России, заявки и отчётность', pct: 20, rub: '700 000 ₽', color: '#b93a2b' },
-          { label: 'Семьи, школы, краеведы и историки', pct: 18, rub: '630 000 ₽', color: '#2f6f60' },
+          { label: 'Развитие платформы и проверка архивных находок', pct: 36, rub: '1 260 000 ₽', color: '#133931' },
+          { label: 'Руководитель в России, заявки и отчётность', pct: 20, rub: '700 000 ₽', color: '#b83929' },
+          { label: 'Семьи, школы, краеведы и историки', pct: 18, rub: '630 000 ₽', color: '#2b6d5d' },
           { label: 'Российские серверы и обработка записей голоса', pct: 16, rub: '560 000 ₽', color: '#b88a35' },
           { label: 'Правовое сопровождение, налоги и проверка', pct: 10, rub: '350 000 ₽', color: '#8e6c2a' }
         ]
@@ -1312,48 +1618,62 @@
         grantSub: 'Фонд Потанина (18 - 24 мес.)', cofinSub: 'платформа и музей-партнёр',
         note: 'Масштаб под музейное направление: общий цифровой архив края, поездки для записи голосов старших и обучение сотрудников музея.',
         rows: [
-          { label: 'Настройка платформы под музей и открытый архив', pct: 32, rub: '2 080 000 ₽', color: '#143b33' },
-          { label: 'Поездки, запись устных историй и кураторство', pct: 24, rub: '1 560 000 ₽', color: '#2f6f60' },
-          { label: 'Руководство в России, союзники и отчётность', pct: 18, rub: '1 170 000 ₽', color: '#b93a2b' },
+          { label: 'Настройка платформы под музей и открытый архив', pct: 32, rub: '2 080 000 ₽', color: '#133931' },
+          { label: 'Поездки, запись устных историй и кураторство', pct: 24, rub: '1 560 000 ₽', color: '#2b6d5d' },
+          { label: 'Руководство в России, союзники и отчётность', pct: 18, rub: '1 170 000 ₽', color: '#b83929' },
           { label: 'Российские серверы и оцифровка фондов', pct: 16, rub: '1 040 000 ₽', color: '#b88a35' },
           { label: 'Правовые вопросы, занятия и итоги', pct: 10, rub: '650 000 ₽', color: '#8e6c2a' }
         ]
       }
     };
 
-    const shell = document.getElementById('shell');
+    const viewport = document.getElementById('viewport');
     const stage = document.getElementById('stage');
+    const topbar = document.getElementById('topbar');
+    const bottombar = document.getElementById('bottombar');
     const slides = Array.from(document.querySelectorAll('.slide'));
     const tabsEl = document.getElementById('tabs');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
-    const sidePrevBtn = document.getElementById('sidePrevBtn');
-    const sideNextBtn = document.getElementById('sideNextBtn');
+    const sidePrev = document.getElementById('sidePrev');
+    const sideNext = document.getElementById('sideNext');
     const counter = document.getElementById('counter');
     const progressFill = document.getElementById('progressFill');
     const modeBtn = document.getElementById('modeBtn');
-    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const exitAllBtn = document.getElementById('exitAllBtn');
     const printBtn = document.getElementById('printBtn');
+    const printAllBtn = document.getElementById('printAllBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
 
     let current = 0;
     let allMode = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function fitActiveSlide() {
-      const slide = slides[current];
-      if (!slide) return;
-      const content = slide.querySelector('.slide-content');
-      if (!content) return;
-      content.style.transform = 'none';
-      if (allMode || window.innerWidth < 760) return;
-
-      const styles = getComputedStyle(slide);
-      const padY = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
-      const available = slide.clientHeight - padY;
-      const needed = content.scrollHeight;
-      if (available > 0 && needed > available) {
-        const ratio = Math.max(0.72, (available / needed) * 0.98);
-        content.style.transform = `scale(${ratio.toFixed(3)})`;
+    function scaleStage() {
+      if (allMode || window.innerWidth < 768) {
+        stage.style.transform = '';
+        return;
       }
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      stage.style.transform = `scale(${scale.toFixed(4)})`;
+    }
+
+    function animateCounters(slideEl) {
+      if (reducedMotion) return;
+      slideEl.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseFloat(el.dataset.count);
+        const decimals = Number(el.dataset.decimals || 0);
+        const duration = 700;
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const val = target * eased;
+          el.textContent = decimals ? val.toFixed(decimals) : Math.round(val).toString();
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
     }
 
     function buildTabs() {
@@ -1368,38 +1688,70 @@
     }
 
     function goTo(idx) {
-      current = Math.max(0, Math.min(slides.length - 1, idx));
+      const target = Math.max(0, Math.min(slides.length - 1, idx));
+      const goingBack = target < current;
+      current = target;
+
       slides.forEach((s, i) => {
-        s.classList.toggle('active', i === current);
-        if (i === current) s.scrollTop = 0;
+        s.classList.remove('active', 'from-left');
+        if (i < current) s.classList.add('from-left');
+        if (i === current) {
+          if (goingBack) {
+            s.classList.add('from-left');
+            void s.offsetWidth;
+            s.classList.remove('from-left');
+          }
+          s.classList.add('active');
+          s.scrollTop = 0;
+        }
       });
+
+      const isDark = slides[current].dataset.dark === '1';
+      topbar.classList.toggle('on-dark', isDark);
+      bottombar.classList.toggle('on-dark', isDark);
+      stage.classList.toggle('dark-active', isDark);
+
       counter.textContent = `${current + 1} из ${slides.length}`;
       progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
       const atStart = current === 0;
       const atEnd = current === slides.length - 1;
       prevBtn.disabled = atStart; nextBtn.disabled = atEnd;
-      sidePrevBtn.disabled = atStart; sideNextBtn.disabled = atEnd;
+      sidePrev.disabled = atStart; sideNext.disabled = atEnd;
+
       buildTabs();
-      requestAnimationFrame(fitActiveSlide);
+      animateCounters(slides[current]);
     }
 
     function renderBudget(key) {
       const plan = BUDGETS[key];
       if (!plan) return;
       document.querySelectorAll('.budget-btn').forEach(btn => btn.classList.toggle('btn-primary', btn.dataset.plan === key));
-      document.getElementById('budgetSummary').innerHTML = `
-        <div class="kpi-box"><div class="kpi-label">Общий бюджет</div><div class="kpi-val">${plan.total}</div></div>
-        <div class="kpi-box"><div class="kpi-label">${plan.grantSub}</div><div class="kpi-val" style="color:var(--cinnabar);">${plan.grant}</div></div>
-        <div class="kpi-box"><div class="kpi-label">${plan.cofinSub}</div><div class="kpi-val" style="color:#2f6f60;">${plan.cofin}</div></div>
+      document.getElementById('budgetKpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Общий бюджет проекта</div><div class="kpi-val">${plan.total}</div></div>
+        <div class="kpi-card"><div class="kpi-label">${plan.grantSub}</div><div class="kpi-val" style="color:var(--cinnabar);">${plan.grant}</div></div>
+        <div class="kpi-card"><div class="kpi-label">${plan.cofinSub}</div><div class="kpi-val" style="color:#2b6d5d;">${plan.cofin}</div></div>
       `;
       document.getElementById('budgetBars').innerHTML = plan.rows.map(r => `
         <div>
           <div class="bar-head"><span>${r.label}</span><span class="bar-val">${r.rub} (${r.pct}%)</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${r.pct}%; background:${r.color};"></div></div>
+          <div class="bar-track"><div class="bar-fill" style="width:0%; background:${r.color};" data-w="${r.pct}%"></div></div>
         </div>
       `).join('');
       document.getElementById('budgetNote').innerHTML = `<strong>Пояснение:</strong> ${plan.note}`;
-      requestAnimationFrame(fitActiveSlide);
+      requestAnimationFrame(() => {
+        document.querySelectorAll('#budgetBars .bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.w;
+        });
+      });
+    }
+
+    function setAllMode(enabled) {
+      allMode = enabled;
+      viewport.classList.toggle('all-mode', allMode);
+      document.documentElement.classList.toggle('all-mode', allMode);
+      document.body.classList.toggle('all-mode', allMode);
+      scaleStage();
+      if (!allMode) goTo(current);
     }
 
     function toggleFullscreen() {
@@ -1408,44 +1760,31 @@
     }
 
     document.addEventListener('fullscreenchange', () => {
-      fullscreenBtn.textContent = document.fullscreenElement ? 'Выйти из полного экрана' : 'На весь экран';
-      requestAnimationFrame(fitActiveSlide);
+      fullscreenBtn.textContent = document.fullscreenElement ? 'Выйти' : 'На весь экран';
+      scaleStage();
     });
 
-    window.addEventListener('resize', () => requestAnimationFrame(fitActiveSlide));
-
+    window.addEventListener('resize', scaleStage);
     prevBtn.addEventListener('click', () => goTo(current - 1));
     nextBtn.addEventListener('click', () => goTo(current + 1));
-    sidePrevBtn.addEventListener('click', () => goTo(current - 1));
-    sideNextBtn.addEventListener('click', () => goTo(current + 1));
+    sidePrev.addEventListener('click', () => goTo(current - 1));
+    sideNext.addEventListener('click', () => goTo(current + 1));
     fullscreenBtn.addEventListener('click', toggleFullscreen);
+    modeBtn.addEventListener('click', () => setAllMode(true));
+    exitAllBtn.addEventListener('click', () => setAllMode(false));
 
-    modeBtn.addEventListener('click', () => {
-      allMode = !allMode;
-      shell.classList.toggle('all-mode', allMode);
-      document.documentElement.classList.toggle('all-mode-html', allMode);
-      document.body.classList.toggle('all-mode-html', allMode);
-      modeBtn.textContent = allMode ? 'По слайдам' : 'Все слайды';
-      if (!allMode) goTo(current);
-      else slides.forEach(s => { const c = s.querySelector('.slide-content'); if (c) c.style.transform = 'none'; });
-    });
-
-    printBtn.addEventListener('click', () => {
-      if (!allMode) {
-        allMode = true;
-        shell.classList.add('all-mode');
-        document.documentElement.classList.add('all-mode-html');
-        document.body.classList.add('all-mode-html');
-        modeBtn.textContent = 'По слайдам';
-      }
-      window.print();
-    });
+    function handlePrint() {
+      if (!allMode) setAllMode(true);
+      setTimeout(() => window.print(), 120);
+    }
+    printBtn.addEventListener('click', handlePrint);
+    printAllBtn.addEventListener('click', handlePrint);
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') { toggleFullscreen(); return; }
       if (allMode) return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown') goTo(current + 1);
-      if (e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(current - 1);
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
     });
 
     let sx = 0, sy = 0;
@@ -1461,6 +1800,77 @@
 
     document.querySelectorAll('.budget-btn').forEach(btn => btn.addEventListener('click', () => renderBudget(btn.dataset.plan)));
 
+    /* Деликатный Canvas "Золотая сеть поколений" на тёмных слайдах */
+    if (!reducedMotion) {
+      const mouse = { x: -999, y: -999 };
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        mouse.x = ((e.clientX - rect.left) / rect.width) * 1920;
+        mouse.y = ((e.clientY - rect.top) / rect.height) * 1080;
+      });
+
+      const canvases = Array.from(document.querySelectorAll('.constellation-canvas'));
+      const instances = canvases.map(canvas => {
+        canvas.width = 1920;
+        canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+        const nodes = Array.from({ length: 44 }, () => ({
+          x: Math.random() * 1920,
+          y: Math.random() * 1080,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: 1.8 + Math.random() * 2.6
+        }));
+        return { canvas, ctx, nodes, slide: canvas.closest('.slide') };
+      });
+
+      function tick() {
+        for (const inst of instances) {
+          if (!inst.slide.classList.contains('active') && !allMode) continue;
+          const { ctx, nodes } = inst;
+          ctx.clearRect(0, 0, 1920, 1080);
+
+          for (const n of nodes) {
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > 1920) n.vx *= -1;
+            if (n.y < 0 || n.y > 1080) n.vy *= -1;
+          }
+
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const dist = Math.hypot(a.x - b.x, a.y - b.y);
+              if (dist < 240) {
+                ctx.strokeStyle = `rgba(226, 194, 125, ${(1 - dist / 240) * 0.22})`;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+            const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+            if (md < 220) {
+              ctx.strokeStyle = `rgba(226, 194, 125, ${(1 - md / 220) * 0.45})`;
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+            ctx.fillStyle = 'rgba(226, 194, 125, 0.58)';
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    scaleStage();
     goTo(0);
     renderBudget('pfki');
   </script>
