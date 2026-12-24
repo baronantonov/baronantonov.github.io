@@ -1253,7 +1253,7 @@
     .viewport.all-mode .exit-all-bar { display: flex; }
 
     /* Мобильная адаптация (< 768px) */
-    @media (max-width: 767px) {
+    @media screen and (max-width: 767px) {
       .viewport { background: var(--spruce-dark); }
       .stage-16x9 {
         width: 100vw !important;
@@ -1318,20 +1318,112 @@
       .slide, .reveal, .bar-fill, .wave-bar { transition: none !important; animation: none !important; }
     }
 
-    @page { size: landscape; margin: 0; }
+    @page { size: 1920px 1080px; margin: 0; }
     @media print {
-      .exit-all-bar { display: none !important; }
-      .viewport.all-mode { padding: 0; background: #fff; }
-      .viewport.all-mode .stage-16x9 { width: 100%; }
-      .viewport.all-mode .slide { border-radius: 0; min-height: 100vh; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body, html.all-mode, body.all-mode {
+        width: 1920px !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #091d19 !important;
+      }
+      .exit-all-bar,
+      .topbar,
+      .bottombar,
+      .side-arrow,
+      .constellation-canvas,
+      .stage-16x9::before,
+      .viewport.all-mode .stage-16x9::before {
+        display: none !important;
+      }
+      .viewport,
+      .viewport.all-mode {
+        display: block !important;
+        width: 1920px !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #091d19 !important;
+      }
+      .stage-16x9,
+      .viewport.all-mode .stage-16x9 {
+        position: static !important;
+        width: 1920px !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        background: none !important;
+      }
+      .slides,
+      .viewport.all-mode .slides {
+        position: static !important;
+        display: block !important;
+        gap: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .slide,
+      .viewport.all-mode .slide {
+        position: relative !important;
+        inset: auto !important;
+        width: 1920px !important;
+        height: 1080px !important;
+        min-height: 1080px !important;
+        max-height: 1080px !important;
+        margin: 0 !important;
+        padding: 64px 118px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        transition: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        background:
+          radial-gradient(ellipse at 78% 18%, rgba(201, 154, 66, 0.22) 0%, transparent 50%),
+          radial-gradient(ellipse at 14% 86%, rgba(184, 57, 41, 0.18) 0%, transparent 48%),
+          linear-gradient(138deg, #133931 0%, #091d19 100%) !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: page !important;
+        page-break-after: always !important;
+      }
+      .slide:last-child,
+      .viewport.all-mode .slide:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
+      }
+      .reveal,
+      .viewport.all-mode .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .bar-fill {
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body>
   <div id="viewport" class="viewport">
     <div class="exit-all-bar">
-      <button id="exitAllBtn" class="btn btn-primary">Вернуться к слайдам</button>
-      <button id="printAllBtn" class="btn">Сохранить в PDF / Печать</button>
+      <button id="exitAllBtn" class="btn btn-primary" type="button">Вернуться к слайдам</button>
+      <a id="downloadPdfAllBtn" class="btn btn-primary" href="./moy-rod-pitch.pdf" download="MOY-ROD-Partner-Pitch.pdf">Скачать PDF</a>
+      <button id="printAllBtn" class="btn" type="button">Печать</button>
     </div>
 
     <div id="stage" class="stage-16x9 dark-active">
@@ -1354,8 +1446,8 @@
 
         <div class="top-actions">
           <button id="fullscreenBtn" class="btn hide-mobile" title="Клавиша F">На весь экран</button>
-          <button id="modeBtn" class="btn">Все слайды</button>
-          <button id="printBtn" class="btn btn-primary hide-mobile">PDF</button>
+          <button id="modeBtn" class="btn" type="button">Все слайды</button>
+          <a id="printBtn" class="btn btn-primary" href="./moy-rod-pitch.pdf" download="MOY-ROD-Partner-Pitch.pdf" style="text-decoration:none; display:inline-flex; align-items:center;">PDF</a>
         </div>
       </header>
 
@@ -1863,7 +1955,7 @@
                 </span>
                 <div>
                   <div class="eyebrow">Факты и цифры · Устойчивость после гранта</div>
-                  <h2>Как проект живёт и зарабатывает 50 / 50</h2>
+                  <h2>Как проект живёт и зарабатывает (60 / 40)</h2>
                 </div>
               </div>
 
@@ -1913,7 +2005,7 @@
             <div class="fin-strip reveal" style="--d:3;" id="finKpis"></div>
 
             <div class="callout reveal" style="--d:4;">
-              <strong>Два раздельных контура:</strong> грант тратится строго по смете (договоры самозанятых 6%, серверы РФ, бесплатные семьи и музеи). Вся коммерция (складчина на поиск, печать книг и B2B) идёт отдельным счётом и делится 50 / 50.
+              <strong>Два раздельных контура:</strong> грант тратится строго по смете (договоры самозанятых 6%, серверы РФ, бесплатные семьи и музеи). Чистая коммерческая прибыль (после вычетов и резерва 10–15%) идёт отдельным счётом и делится <strong>60 / 40</strong>.
             </div>
           </div>
         </section>
@@ -1927,8 +2019,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
               </span>
               <div>
-                <div class="eyebrow">Равное партнёрство · Тащим проект вдвоём</div>
-                <h2>Ко-фаундер в России: 50 / 50 по доле и прибыли</h2>
+                <div class="eyebrow">Ко-фаундерское партнёрство · Чёткие условия без воды</div>
+                <h2>60 / 40 по доле и прибыли · С вестингом и ускорителем</h2>
               </div>
             </div>
 
@@ -1937,15 +2029,15 @@
                 <div style="display:flex; align-items:center; gap:16px;">
                   <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-6.2A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9Z"/></svg></span>
                   <div>
-                    <span class="badge badge-cinnabar" style="margin-bottom:6px;">Ко-фаундер · Очно в России · 50%</span>
-                    <h3>Партнёр в России · Лицо и развитие</h3>
+                    <span class="badge badge-cinnabar" style="margin-bottom:6px;">Ко-фаундер · Гранты и развитие · 40%</span>
+                    <h3>Партнёр в России · Гранты и лицо проекта</h3>
                   </div>
                 </div>
                 <ul>
-                  <li><strong>Душа и живой голос проекта</strong> в музеях, фондах и перед людьми.</li>
-                  <li>Грантовая работа (ПФКИ, Фонд Потанина) и понятная отчётность.</li>
-                  <li>Выход на музей, библиотеку или НКО-партнёра для подачи гранта.</li>
-                  <li>Работа с первыми семьями, живые встречи и развитие сообщества.</li>
+                  <li>Грантовые заявки (ПФКИ, Фонд Потанина, Росмолодёжь) и отчётность.</li>
+                  <li>Привлечение спонсоров, музеев, библиотек и НКО-партнёров.</li>
+                  <li>Социальная упаковка проекта и работа с первыми семьями.</li>
+                  <li><strong>До 45%</strong> — если полностью забирает PR и первые продажи.</li>
                 </ul>
               </div>
 
@@ -1953,36 +2045,36 @@
                 <div style="display:flex; align-items:center; gap:16px;">
                   <span class="icon-box" style="background:rgba(226,194,125,0.20); border:1.5px solid rgba(226,194,125,0.55); color:var(--gold-light);" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
                   <div>
-                    <span class="badge badge-hero-gold" style="margin-bottom:6px;">Ко-фаундер · Техника (Вьетнам) · 50%</span>
-                    <h3>Антон · Технический специалист и ко-фаундер</h3>
+                    <span class="badge badge-hero-gold" style="margin-bottom:6px;">Ко-фаундер · Продукт и техника · 60%</span>
+                    <h3>Антон · Продукт, код и архитектура</h3>
                   </div>
                 </div>
                 <ul>
-                  <li>Сервис уже собран и проверен (177 серверных и 55 экранных проверок).</li>
-                  <li>Перенос на российские серверы, распознавание речи и старых бумаг.</li>
-                  <li>Доработки под музей, школу или грантовую заявку.</li>
-                  <li>Техническое описание, расчёт сметы разработки и живой показ.</li>
+                  <li>Готовый MVP платформы (63 коммита, 152-ФЗ, 12-шаговый пайплайн, Prodamus).</li>
+                  <li>Российские серверы, распознавание речи и архивных документов.</li>
+                  <li>Доработки продукта под грант, музеи и коммерческие тарифы.</li>
+                  <li><strong>Права на код (IP):</strong> остаются за Антоном до общего ООО и клиффа; под грант — неисключительная лицензия.</li>
                 </ul>
               </div>
             </div>
 
-            <div class="sub-divider reveal" style="--d:3;"><span class="sub-divider-label">Кто сколько получает · Прозрачная математика 50 / 50</span></div>
+            <div class="sub-divider reveal" style="--d:3;"><span class="sub-divider-label">Кто сколько получает · Прозрачная математика 60 / 40</span></div>
 
             <div class="partner-bottom">
               <div class="card card-gold reveal" style="--d:4; padding:20px 24px;">
-                <div style="font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold-light);">Доля в проекте и ООО</div>
-                <h3>50% / 50% поровну</h3>
-                <p>Закрепляем меморандумом сразу, а при открытии ООО в РФ оформляем доли <strong>50% ко-фаундеру в РФ и 50% Антону</strong> с поэтапным закреплением по итогам запуска.</p>
+                <div style="font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold-light);">Доля и вестинг (36 мес.)</div>
+                <h3>60% / 40% с клиффом</h3>
+                <p><strong>Антон:</strong> 20% сразу за готовый MVP + 40% за 36 мес. <strong>Партнёр:</strong> 0% на старте, клифф <strong>6 мес.</strong> (2–3 заявки и письма поддержки) + 40% за 36 мес. <strong>Ускоритель:</strong> +10% досрочно за первый грант/спонсорство (от 500 тыс. – 1 млн ₽).</p>
               </div>
               <div class="card card-cinnabar reveal" style="--d:5; padding:20px 24px;">
-                <div style="font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#ffbfb5;">Из гранта на руки (НПД 6%)</div>
+                <div style="font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#ffbfb5;">Из гранта по смете (НПД 6%)</div>
                 <h3>~658 тыс. - 1.1 млн ₽</h3>
-                <p><strong>Партнёру в РФ:</strong> ~658 тыс. ₽ (ПФКИ 3.5 млн) или ~1.1 млн ₽ (музейный 6.5 млн) чистыми за ведение и отчётность. <strong>Антону:</strong> ~0.85 - 1.95 млн ₽ по договору разработки (без учёта софинансирования).</p>
+                <p>Грант — целевой, не прибыль. ФОТ по смете делится по фактической загрузке (при равных часах — 50 / 50). <strong>Партнёру:</strong> ~658 тыс. ₽ (ПФКИ 3.5 млн) или ~1.1 млн ₽ (музейный 6.5 млн) чистыми за ведение и отчётность.</p>
               </div>
               <div class="card card-spruce reveal" style="--d:6; padding:20px 24px;">
-                <div style="font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--mint);">Коммерческая прибыль 50 / 50</div>
-                <h3>~75 / 240 / 500 тыс. ₽</h3>
-                <p>Вся чистая прибыль (после печати, серверов и налогов) делится строго пополам. Ориентир в месяц каждому: <strong>~75 тыс. ₽</strong> (старт), <strong>~240 тыс. ₽</strong> (база) и <strong>~500 тыс. ₽</strong> (сезон подарков).</p>
+                <div style="font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--mint);">Чистая прибыль (60 / 40)</div>
+                <h3>~60 / 192 / 400 тыс. ₽</h3>
+                <p>После вычетов и резерва 10–15% делится по развестившейся доле. <strong>Партнёру (40%):</strong> ~60 тыс. (старт), ~192 тыс. (база), ~400 тыс. ₽/мес (сезон). До конца клиффа — 15% с привлечённых спонсорств.</p>
               </div>
             </div>
           </div>
@@ -2240,12 +2332,17 @@
     modeBtn.addEventListener('click', () => setAllMode(true));
     exitAllBtn.addEventListener('click', () => setAllMode(false));
 
-    function handlePrint() {
-      if (!allMode) setAllMode(true);
-      setTimeout(() => window.print(), 120);
+    function ensurePrintReady() {
+      document.querySelectorAll('#budgetBars .bar-fill').forEach(bar => {
+        if (bar.dataset.w) bar.style.width = bar.dataset.w;
+      });
     }
-    printBtn.addEventListener('click', handlePrint);
-    printAllBtn.addEventListener('click', handlePrint);
+    function handlePrint() {
+      ensurePrintReady();
+      window.print();
+    }
+    window.addEventListener('beforeprint', ensurePrintReady);
+    printAllBtn?.addEventListener('click', handlePrint);
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') { toggleFullscreen(); return; }
@@ -2400,8 +2497,8 @@
         costSub: 'Типография, серверы, реклама и налоги',
         profit: '~150 тыс. ₽ / мес',
         profitSub: '~1.8 млн ₽ чистыми за 12 месяцев (~38%)',
-        each: '~75 тыс. ₽ / мес',
-        eachSub: 'Партнёру в РФ и Антону (50 / 50)',
+        each: '~90 / 60 тыс. ₽',
+        eachSub: 'Антон (60%) / Партнёр (40%)',
         searchText: 'Архивные запросы, ЗАГС и разбор ветки рода. План: ~30 заказов/мес (ср. чек 4 500 ₽) = <strong>135 тыс. ₽/мес</strong>.',
         searchFoot: 'Разовый чек · ~34% выручки',
         giftText: 'Постер древа и книга рода из голосов, легенд и очерков. План: ~35 шт./мес (ср. чек 5 000 ₽) = <strong>175 тыс. ₽/мес</strong>.',
@@ -2417,8 +2514,8 @@
         costSub: 'Типография, серверы, реклама и налоги',
         profit: '~480 тыс. ₽ / мес',
         profitSub: '~5.8 млн ₽ чистыми за 12 месяцев (~40%)',
-        each: '~240 тыс. ₽ / мес',
-        eachSub: 'Партнёру в РФ и Антону (50 / 50)',
+        each: '~288 / 192 тыс. ₽',
+        eachSub: 'Антон (60%) / Партнёр (40%)',
         searchText: 'Архивные запросы, ЗАГС и разбор ветки рода. План: ~80 заказов/мес (ср. чек 4 500 ₽) = <strong>360 тыс. ₽/мес</strong>.',
         searchFoot: 'Разовый чек · ~30% выручки',
         giftText: 'Постер древа и книга рода из голосов, легенд и очерков. План: 100 шт./мес (ср. чек 5 500 ₽) = <strong>550 тыс. ₽/мес</strong>.',
@@ -2434,8 +2531,8 @@
         costSub: 'Типография, серверы, реклама и налоги',
         profit: '~1.0 млн ₽ / мес',
         profitSub: 'Маржа ~40% на масштабе тиражей',
-        each: '~500 тыс. ₽ / мес',
-        eachSub: 'Партнёру в РФ и Антону (50 / 50)',
+        each: '~600 / 400 тыс. ₽',
+        eachSub: 'Антон (60%) / Партнёр (40%)',
         searchText: 'Архивные запросы и складчина семей. План: ~150 заказов/мес (ср. чек 4 800 ₽) = <strong>720 тыс. ₽/мес</strong>.',
         searchFoot: 'Разовый чек · ~29% выручки',
         giftText: 'Подарочные книги и постеры древа к юбилеям и праздникам. План: ~200 шт./мес (ср. чек 6 000 ₽) = <strong>1.2 млн ₽/мес</strong>.',
@@ -2472,7 +2569,7 @@
           <div class="fin-kpi-sub">${m.profitSub}</div>
         </div>
         <div class="fin-kpi fin-kpi-accent">
-          <div class="fin-kpi-label">Доля каждого (50 / 50)</div>
+          <div class="fin-kpi-label">Делёж прибыли (60 / 40)</div>
           <div class="fin-kpi-val" style="color:var(--gold-light);">${m.each}</div>
           <div class="fin-kpi-sub">${m.eachSub}</div>
         </div>
