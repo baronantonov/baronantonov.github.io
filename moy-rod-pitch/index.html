@@ -11,20 +11,20 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23143b33'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23dfbe78' stroke-opacity='0.5' stroke-width='1.4'/%3E%3Cpath d='M32 48V24M32 48C27.5 48 23.5 49.8 20.5 52.2M32 48C36.5 48 40.5 49.8 43.5 52.2M32 36C26 35 21.5 31 19 25.5M32 36C38 35 42.5 31 45 25.5M32 27C28 24.5 25.5 21 24 17.5M32 27C36 24.5 38.5 21 40 17.5' stroke='%23f6efe2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M32 10.5C34.8 14 35.4 17.8 32 21.5C28.6 17.8 29.2 14 32 10.5Z' fill='%23dfbe78'/%3E%3Ccircle cx='18.2' cy='24' r='2.9' fill='%23dfbe78'/%3E%3Ccircle cx='45.8' cy='24' r='2.9' fill='%23dfbe78'/%3E%3Ccircle cx='23.2' cy='16' r='2.7' fill='%23f6efe2'/%3E%3Ccircle cx='40.8' cy='16' r='2.7' fill='%23f6efe2'/%3E%3C/svg%3E" />
   <style>
     @font-face {
-      font-family: "Golos Text";
+      font-family: "Inter";
       font-style: normal;
-      font-weight: 400 900;
+      font-weight: 300 800;
       font-display: swap;
-      src: url("./fonts/golos-text-cyrillic.woff2") format("woff2");
+      src: url("./fonts/inter-cyrillic.woff2") format("woff2");
       unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
     @font-face {
-      font-family: "Golos Text";
+      font-family: "Inter";
       font-style: normal;
-      font-weight: 400 900;
+      font-weight: 300 800;
       font-display: swap;
-      src: url("./fonts/golos-text-latin.woff2") format("woff2");
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      src: url("./fonts/inter-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+20BD, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
 
     :root {
@@ -50,8 +50,8 @@
       --rule: rgba(229, 198, 130, 0.22);
       --rule-strong: rgba(229, 198, 130, 0.42);
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --serif: "Golos Text", "SF Pro Display", "Segoe UI", "Noto Sans", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-      --sans: "Golos Text", "SF Pro Text", "Segoe UI", "Noto Sans", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      --serif: "Inter", "SF Pro Display", "Segoe UI", "Noto Sans", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      --sans: "Inter", "SF Pro Text", "Segoe UI", "Noto Sans", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -453,20 +453,20 @@
     h1 {
       margin: 0;
       font-family: var(--serif);
-      font-size: 76px;
-      line-height: 1.02;
-      letter-spacing: -0.025em;
-      font-weight: 800;
+      font-size: 74px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      font-weight: 700;
       color: #fcf6ea;
     }
 
     h2 {
       margin: 0;
       font-family: var(--serif);
-      font-size: 38px;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      font-weight: 700;
+      font-size: 37px;
+      line-height: 1.18;
+      letter-spacing: -0.022em;
+      font-weight: 600;
       color: #fcf6ea;
       text-wrap: balance;
     }
@@ -474,27 +474,28 @@
     h3 {
       margin: 0;
       font-family: var(--serif);
-      font-size: 20.5px;
-      line-height: 1.26;
-      letter-spacing: -0.01em;
-      font-weight: 700;
+      font-size: 19.5px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      font-weight: 600;
       color: #fcf6ea;
     }
 
     .hero-lead {
       margin: 0;
       font-family: var(--serif);
-      font-size: 25px;
-      font-weight: 500;
-      line-height: 1.44;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.48;
       letter-spacing: -0.01em;
       color: #f4e6ca;
       max-width: 820px;
     }
     .hero-sub {
       margin: 0;
-      font-size: 18px;
-      line-height: 1.58;
+      font-size: 17.5px;
+      font-weight: 400;
+      line-height: 1.6;
       color: rgba(246, 239, 226, 0.84);
       max-width: 780px;
     }
@@ -509,12 +510,12 @@
 
     .section-num {
       font-family: var(--serif);
-      font-size: 44px;
-      font-weight: 800;
+      font-size: 42px;
+      font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 0.94;
       color: var(--gold-light);
-      opacity: 0.90;
+      opacity: 0.88;
       padding-right: 16px;
       border-right: 2px solid rgba(229, 198, 130, 0.42);
       font-variant-numeric: lining-nums tabular-nums;
@@ -775,41 +776,157 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
     }
 
-    /* СЛАЙД 3: МАКЕТ ТЕЛЕФОНА + 2x2 */
+    /* СЛАЙД 3: МАКЕТ XIAOMI POCO X6 PRO + 2x3 */
     .phone-split {
       display: grid;
-      grid-template-columns: 0.68fr 1.32fr;
-      gap: 44px;
+      grid-template-columns: 0.62fr 1.38fr;
+      gap: 40px;
       align-items: center;
     }
-    .phone-frame {
-      width: 368px;
-      height: 612px;
-      margin: 0 auto;
-      border-radius: 42px;
-      background: #141c19;
-      padding: 14px;
-      box-shadow: 0 28px 60px rgba(11, 34, 29, 0.26), 0 0 0 2px rgba(184, 138, 53, 0.45);
+    .phone-column {
       display: flex;
       flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
+    .phone-frame {
+      width: 312px;
+      height: 670px;
+      margin: 0 auto;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #25292d 0%, #111316 55%, #1c2024 100%);
+      padding: 9px;
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+        0 0 0 1.5px rgba(229, 198, 130, 0.34);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .poco-btn-vol,
+    .poco-btn-pwr {
+      position: absolute;
+      right: -3px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: #2f343a;
+      pointer-events: none;
+    }
+    .poco-btn-vol { top: 124px; height: 74px; }
+    .poco-btn-pwr { top: 222px; height: 42px; }
     .phone-screen {
       flex: 1;
-      border-radius: 34px;
-      background: var(--linen);
-      padding: 22px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      border-radius: 22px;
+      background: #0d100f;
+      padding: 0;
       overflow: hidden;
       position: relative;
     }
-    .phone-notch {
-      width: 110px;
-      height: 18px;
+    .phone-slider-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s var(--ease-out-expo);
+      will-change: transform;
+    }
+    .phone-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .phone-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .phone-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 12px;
       border-radius: 999px;
-      background: #141c19;
-      margin: 0 auto 10px;
+      background: rgba(14, 41, 35, 0.86);
+      border: 1px solid rgba(229, 198, 130, 0.28);
+      backdrop-filter: blur(8px);
+    }
+    .phone-nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 198, 130, 0.34);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-light);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .phone-nav-btn:hover {
+      background: rgba(229, 198, 130, 0.18);
+      border-color: var(--gold-light);
+    }
+    .phone-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .phone-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: rgba(246, 239, 226, 0.28);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .phone-dot.active {
+      width: 22px;
+      background: var(--gold-light);
+    }
+    .phone-caption {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--gold-light);
+      min-width: 138px;
+      text-align: center;
+    }
+    .feature-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .feature-grid-6 .card {
+      padding: 17px 19px;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .feature-grid-6 .card h3 {
+      font-size: 19px;
+      line-height: 1.24;
+    }
+    .feature-grid-6 .card p {
+      font-size: 14.8px;
+      line-height: 1.46;
+    }
+    .feature-grid-6 .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+    }
+    .feature-grid-6 .icon-box svg {
+      width: 20px;
+      height: 20px;
     }
     .wave-bars {
       display: inline-flex;
@@ -836,11 +953,11 @@
     }
     .money-big {
       font-family: var(--serif);
-      font-size: 32px;
-      font-weight: 800;
+      font-size: 30px;
+      font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--gold-light);
-      line-height: 1.1;
+      line-height: 1.12;
       font-variant-numeric: lining-nums tabular-nums;
     }
     .scheme-num {
@@ -893,8 +1010,8 @@
     .kpi-label { font-size: 16px; color: var(--ink-muted); font-weight: 600; }
     .kpi-val {
       font-family: var(--serif);
-      font-size: 36px;
-      font-weight: 800;
+      font-size: 34px;
+      font-weight: 700;
       letter-spacing: -0.02em;
       color: #fcf6ea;
       margin-top: 6px;
@@ -949,11 +1066,11 @@
     .ed-col:last-child { border-right: none; }
     .ed-big {
       font-family: var(--serif);
-      font-size: 30px;
-      font-weight: 800;
+      font-size: 28px;
+      font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--gold-light);
-      line-height: 1.12;
+      line-height: 1.14;
       font-variant-numeric: lining-nums tabular-nums;
     }
     .ed-foot {
@@ -1140,7 +1257,9 @@
       }
       .hero-arch { height: auto; border-radius: 20px; padding: 22px 18px; }
       .hero-arch svg { width: 200px; height: 200px; }
-      .phone-frame { width: 100%; max-width: 310px; height: 420px; border-radius: 30px; }
+      .phone-frame { width: 264px; height: 568px; border-radius: 26px; padding: 8px; }
+      .phone-screen { border-radius: 19px; }
+      .feature-grid-6 { grid-template-columns: 1fr; gap: 12px; }
       .big-quote-box { padding: 22px 20px; gap: 16px; }
       .big-quote-mark { font-size: 64px; }
       .big-quote-text { font-size: 19px; }
@@ -1354,85 +1473,90 @@
             <div class="section-divider reveal" style="--d:1;"><span class="diamond"></span></div>
 
             <div class="phone-split">
-              <!-- Макет смартфона -->
-              <div class="phone-frame reveal" style="--d:2;">
-                <div class="phone-screen">
-                  <div class="phone-notch"></div>
-                  <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid rgba(27,34,31,0.14);">
-                    <div style="font-family:var(--serif); font-size:18px; font-weight:700; color:#133931;">МОЙ РОД</div>
-                    <span class="badge" style="font-size:12px; padding:4px 10px; background:rgba(19,57,49,0.10); color:#133931; border:1px solid rgba(19,57,49,0.22);">Семья Соколовых</span>
-                  </div>
-
-                  <!-- Мини-древо -->
-                  <div style="background:var(--paper); border:1px solid rgba(27,34,31,0.14); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:12px;">
-                    <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#b83929;">Древо поколений</div>
-                    <div style="display:flex; justify-content:center; gap:14px;">
-                      <div style="padding:10px 14px; border-radius:12px; background:var(--linen-deep); border:1.5px solid #133931; text-align:center; flex:1;">
-                        <div style="font-family:var(--serif); font-weight:700; font-size:15px; color:#133931;">Иван Петрович</div>
-                        <div style="font-size:12px; color:#4b5652;">1904 - 1978 · Вятка</div>
+              <!-- Мокап смартфона Xiaomi Poco X6 Pro со слайдером скриншотов -->
+              <div class="phone-column reveal" style="--d:2;">
+                <div class="phone-frame" id="phoneFrame">
+                  <span class="poco-btn-vol" aria-hidden="true"></span>
+                  <span class="poco-btn-pwr" aria-hidden="true"></span>
+                  <div class="phone-screen">
+                    <div class="phone-slider-track" id="phoneSliderTrack">
+                      <div class="phone-slide">
+                        <img src="screenshots/01-tree.jpg" alt="Древо поколений в приложении Мой Род" />
                       </div>
-                      <div style="padding:10px 14px; border-radius:12px; background:var(--linen-deep); border:1.5px solid #b88a35; text-align:center; flex:1;">
-                        <div style="font-family:var(--serif); font-weight:700; font-size:15px; color:#133931;">Анна Фёдоровна</div>
-                        <div style="font-size:12px; color:#4b5652;">1909 - 1991 · Пермь</div>
+                      <div class="phone-slide">
+                        <img src="screenshots/02-essay.jpg" alt="Живой очерк и судьба предка" />
+                      </div>
+                      <div class="phone-slide">
+                        <img src="screenshots/03-map.jpg" alt="Карта миграций рода и таймлайн" />
+                      </div>
+                      <div class="phone-slide">
+                        <img src="screenshots/04-voices.jpg" alt="Голоса рода — запись и передача ссылки" />
                       </div>
                     </div>
-                    <div style="width:2px; height:16px; background:#b88a35; margin:-6px auto;"></div>
-                    <div style="padding:10px 14px; border-radius:12px; background:#133931; color:#fcf6ea; text-align:center;">
-                      <div style="font-family:var(--serif); font-weight:700; font-size:15px;">Николай Иванович</div>
-                      <div style="font-size:12px; color:var(--gold-light);">Подтверждено архивом</div>
-                    </div>
                   </div>
+                </div>
 
-                  <!-- Карточка записи голоса -->
-                  <div style="background:linear-gradient(135deg, var(--spruce) 0%, var(--spruce-dark) 100%); border-radius:20px; padding:18px; color:#fcf6ea; display:flex; flex-direction:column; gap:12px;">
-                    <div style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold-light); font-weight:700;">Вопрос дня для бабушки</div>
-                    <div style="font-family:var(--serif); font-size:17px; line-height:1.3;">«Какой был ваш дом в детстве и какая песня звучала за столом?»</div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.1); border-radius:999px; padding:10px 16px;">
-                      <span style="font-size:14px; font-weight:700; color:#fff;">Идёт запись голоса</span>
-                      <span class="wave-bars" aria-hidden="true">
-                        <span class="wave-bar" style="animation-delay:0s;"></span>
-                        <span class="wave-bar" style="animation-delay:0.2s;"></span>
-                        <span class="wave-bar" style="animation-delay:0.4s;"></span>
-                        <span class="wave-bar" style="animation-delay:0.15s;"></span>
-                        <span class="wave-bar" style="animation-delay:0.35s;"></span>
-                      </span>
-                    </div>
+                <div class="phone-controls" id="phoneControls">
+                  <button type="button" class="phone-nav-btn" id="phonePrev" aria-label="Предыдущий скриншот">‹</button>
+                  <div class="phone-dots" id="phoneDots" role="tablist" aria-label="Скриншоты приложения">
+                    <button type="button" class="phone-dot active" data-shot="0" aria-label="Древо поколений"></button>
+                    <button type="button" class="phone-dot" data-shot="1" aria-label="Очерки о предках"></button>
+                    <button type="button" class="phone-dot" data-shot="2" aria-label="Карта миграций"></button>
+                    <button type="button" class="phone-dot" data-shot="3" aria-label="Голоса рода"></button>
                   </div>
+                  <span class="phone-caption" id="phoneCaption">Древо поколений</span>
+                  <button type="button" class="phone-nav-btn" id="phoneNext" aria-label="Следующий скриншот">›</button>
                 </div>
               </div>
 
-              <!-- 4 крупные карточки 2x2 -->
-              <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:24px;">
-                <div class="card card-spruce reveal" style="--d:3;">
-                  <div style="display:flex; align-items:center; gap:14px;">
+              <!-- 6 карточек функционала 2x3 -->
+              <div class="feature-grid-6">
+                <div class="card card-spruce reveal" style="--d:3;" data-shot="0">
+                  <div style="display:flex; align-items:center; gap:12px;">
                     <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                     <h3>Древо и карта земли</h3>
                   </div>
-                  <p>Живой путь семьи по карте России: откуда приехали, где жили, куда переезжали поколения.</p>
+                  <p>Живой граф родства и путь семьи по карте России: откуда приехали, где жили, куда переезжали поколения по векам.</p>
                 </div>
 
-                <div class="card card-cinnabar reveal" style="--d:4;">
-                  <div style="display:flex; align-items:center; gap:14px;">
+                <div class="card card-gold reveal" style="--d:4;" data-shot="1">
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <span class="icon-box icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/></svg></span>
+                    <h3>Живые очерки о предках</h3>
+                  </div>
+                  <p>На основе архивных фактов, дат, сословия и географии система автоматически составляет связный исторический очерк судьбы каждого предка.</p>
+                </div>
+
+                <div class="card card-cinnabar reveal" style="--d:5;" data-shot="3">
+                  <div style="display:flex; align-items:center; gap:12px;">
                     <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-                    <h3>Голос по одной ссылке</h3>
+                    <h3>Голос бабушки по одной ссылке</h3>
                   </div>
-                  <p>Без пароля и регистрации: родные открывают ссылку, нажимают кнопку, и рассказ сохраняется с расшифровкой.</p>
+                  <p>Отправьте ссылку родным без пароля и регистрации: бабушка нажимает кнопку, записывает свой голос, и рассказ сохраняется в семейном архиве на сервере.</p>
                 </div>
 
-                <div class="card card-gold reveal" style="--d:5;">
-                  <div style="display:flex; align-items:center; gap:14px;">
-                    <span class="icon-box icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
-                    <h3>Только проверенные факты</h3>
+                <div class="card card-spruce reveal" style="--d:6;" data-shot="2">
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+                    <h3>Связь голоса с древом и картой</h3>
                   </div>
-                  <p>Любая архивная зацепка сначала попадает в черновик. В основное древо запись добавляет только человек.</p>
+                  <p>Запись автоматически транскрибируется в текст и сама связывается со всеми упомянутыми персонами в древе и местами на карте.</p>
                 </div>
 
-                <div class="card card-spruce reveal" style="--d:6;">
-                  <div style="display:flex; align-items:center; gap:14px;">
-                    <span class="icon-box icon-spruce" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M12 10v8M19 10v8M3 20h18M12 3 3 8h18l-9-5Z"/></svg></span>
-                    <h3>Защита живых и музеи</h3>
+                <div class="card card-gold reveal" style="--d:7;" data-shot="0">
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <span class="icon-box icon-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span>
+                    <h3>Бесконечный поиск пакетами</h3>
                   </div>
-                  <p>Данные живущих родных надёжно закрыты по 152-ФЗ. Готов отдельный рабочий кабинет для музеев и краеведов.</p>
+                  <p>Каждая новая зацепка из голоса или очерка открывает новую волну: поиск можно повторять бесконечно разными пакетами по каждому новому персонажу, находя ещё больше родни и связей.</p>
+                </div>
+
+                <div class="card card-cinnabar reveal" style="--d:8;" data-shot="2">
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <span class="icon-box icon-cinnabar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span>
+                    <h3>Черновик, 152-ФЗ и музеи</h3>
+                  </div>
+                  <p>Архивные находки попадают в черновик — в древо их добавляет только человек. Живые родные закрыты по 152-ФЗ, есть кабинет для музеев.</p>
                 </div>
               </div>
             </div>
@@ -2158,6 +2282,65 @@
         requestAnimationFrame(tick);
       }
     }
+
+    /* Слайдер скриншотов внутри мокапа смартфона (Слайд 3) */
+    (function initPhoneSlider() {
+      const track = document.getElementById('phoneSliderTrack');
+      const dots = Array.from(document.querySelectorAll('#phoneDots .phone-dot'));
+      const caption = document.getElementById('phoneCaption');
+      const prev = document.getElementById('phonePrev');
+      const next = document.getElementById('phoneNext');
+      const frame = document.getElementById('phoneFrame');
+      const controls = document.getElementById('phoneControls');
+      if (!track || !dots.length) return;
+
+      const captions = ['Древо поколений', 'Живой очерк предка', 'Карта миграций', 'Голоса рода'];
+      let shotIdx = 0;
+      let paused = false;
+
+      function setShot(idx) {
+        shotIdx = (idx + captions.length) % captions.length;
+        track.style.transform = `translate3d(-${shotIdx * 100}%, 0, 0)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === shotIdx));
+        if (caption) caption.textContent = captions[shotIdx];
+      }
+
+      prev?.addEventListener('click', (e) => { e.stopPropagation(); setShot(shotIdx - 1); });
+      next?.addEventListener('click', (e) => { e.stopPropagation(); setShot(shotIdx + 1); });
+      dots.forEach((d) => d.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setShot(Number(d.dataset.shot || 0));
+      }));
+      document.querySelectorAll('.feature-grid-6 .card[data-shot]').forEach((card) => {
+        card.addEventListener('click', () => setShot(Number(card.dataset.shot || 0)));
+      });
+
+      [frame, controls].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('mouseenter', () => { paused = true; });
+        el.addEventListener('mouseleave', () => { paused = false; });
+      });
+
+      let touchX = 0;
+      frame?.addEventListener('touchstart', (e) => {
+        touchX = e.changedTouches[0].screenX;
+        paused = true;
+      }, { passive: true });
+      frame?.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchX;
+        if (Math.abs(dx) > 36) {
+          e.stopPropagation();
+          setShot(dx < 0 ? shotIdx + 1 : shotIdx - 1);
+        }
+        paused = false;
+      }, { passive: true });
+
+      if (!reducedMotion) {
+        setInterval(() => {
+          if (!paused && !allMode && current === 2) setShot(shotIdx + 1);
+        }, 4500);
+      }
+    })();
 
     scaleStage();
     goTo(0);
